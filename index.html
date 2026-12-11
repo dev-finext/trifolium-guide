@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך למטפל: מערכת טריפוליום החדשה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #3d5a3a;
+  --accent-ink: #2a4028;
+  --tint: #eef2eb;
+  --tint-strong: #dde6d9;
+  --text: #1f2e1d;
+  --text-2: #54614f;
+  --line: #e2e6dd;
+  --bg: #f6f8f5;
+  --danger: #a23a2d;
+  --warn-bg: #fbf4e6;
+  --warn-line: #d9b36a;
+  --side-w: 300px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+span[dir="ltr"], bdi { unicode-bidi: isolate; }
+span[dir="ltr"] { white-space: nowrap; }
+.mtop { display: none; }
+.contact-line .ci { display: inline-block; white-space: nowrap; }
+a { color: var(--accent-ink); text-decoration-color: rgba(61, 90, 58, .35); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+h1, h2, h3, h4 { line-height: 1.3; color: var(--accent-ink); }
+h2 { font-size: 30px; font-weight: 700; margin: 0 0 6px; }
+h3 { font-size: 22px; font-weight: 700; margin: 40px 0 10px; padding-top: 4px; }
+h4 { font-size: 18px; font-weight: 700; margin: 26px 0 6px; color: var(--text); }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 16px; padding-inline-start: 26px; }
+li { margin-bottom: 6px; }
+li > ul, li > ol { margin-top: 6px; margin-bottom: 4px; }
+strong { font-weight: 700; }
+.ui { font-weight: 600; color: var(--accent-ink); white-space: normal; }
+
+/* ---------- Layout ---------- */
+.layout { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; }
+.side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: #fff; border-inline-end: 1px solid var(--line);
+  padding: 22px 18px 30px;
+}
+.side .side-logo { display: block; margin: 0 auto 6px; width: 190px; }
+.side .side-title { text-align: center; font-size: 14px; color: var(--text-2); margin: 0 0 18px; }
+.side ol { list-style: none; margin: 0; padding: 0; }
+.side li { margin: 0; }
+.side a {
+  display: flex; gap: 8px; align-items: baseline;
+  padding: 7px 10px; border-radius: 8px;
+  text-decoration: none; color: var(--text); font-size: 15px; line-height: 1.35;
+}
+.side a .num { color: var(--text-2); font-weight: 600; min-width: 1.6em; }
+.side a:hover { background: var(--tint); }
+.side a.active { background: var(--tint-strong); color: var(--accent-ink); font-weight: 700; }
+.side a.active .num { color: var(--accent-ink); }
+main { min-width: 0; }
+.content { max-width: 980px; margin: 0 auto; padding: 0 48px 80px; }
+
+/* ---------- Cover ---------- */
+.cover {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 60px 32px;
+  background: linear-gradient(180deg, #fff 0%, var(--tint) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.cover .cover-logo { width: min(460px, 80%); height: auto; margin-bottom: 56px; }
+.cover .rule { width: 120px; height: 2px; background: var(--accent); opacity: .5; margin: 0 auto 34px; border: 0; }
+.cover h1 { font-size: 44px; font-weight: 700; margin: 0 0 16px; color: var(--accent-ink); }
+.cover .subtitle { font-size: 21px; color: var(--text-2); max-width: 640px; margin: 0 auto 40px; }
+.cover .version { font-size: 17px; font-weight: 600; color: var(--accent); letter-spacing: .02em; margin-bottom: 70px; }
+.cover .contact-line { font-size: 15px; color: var(--text-2); border-top: 1px solid var(--line); padding-top: 18px; max-width: 700px; }
+.cover .contact-line span.sep { color: var(--line); margin: 0 8px; }
+
+/* ---------- TOC ---------- */
+.toc { padding: 64px 0 30px; }
+.toc h2 { font-size: 34px; margin-bottom: 8px; }
+.toc .toc-intro { color: var(--text-2); margin-bottom: 28px; }
+.toc > ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.toc > ol > li {
+  margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 12px;
+  box-shadow: 0 1px 2px rgba(31, 46, 29, .04);
+  transition: border-color .15s, box-shadow .15s;
+}
+.toc > ol > li:hover { border-color: var(--accent); box-shadow: 0 3px 10px rgba(31, 46, 29, .08); }
+.toc .toc-ch { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 18px; text-decoration: none; color: var(--accent-ink); }
+.toc .toc-ch .num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--tint-strong); color: var(--accent-ink); font-size: 15px;
+  position: relative; top: 2px;
+}
+.toc .toc-ch .t { flex: 1; }
+.toc-page { font-weight: 600; color: var(--text-2); font-size: 15px; }
+.toc ol ol { list-style: none; padding: 0; margin: 8px 0 0; padding-inline-start: 36px; }
+.toc ol ol li { margin: 0 0 2px; font-size: 15px; }
+.toc ol ol a { text-decoration: none; color: var(--text-2); }
+.toc ol ol a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+/* ---------- Chapters ---------- */
+.chapter { padding-top: 64px; border-top: 1px solid var(--line); margin-top: 40px; }
+.chapter-head { margin-bottom: 22px; }
+.chapter-head .eyebrow { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin-bottom: 2px; }
+.chapter-head .lead { font-size: 19px; color: var(--text-2); margin: 8px 0 0; }
+section.sub { scroll-margin-top: 16px; }
+
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 18px; }
+ol.steps > li { counter-increment: step; position: relative; padding-inline-start: 44px; margin-bottom: 12px; min-height: 30px; }
+ol.steps > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 1px;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;
+}
+ol.steps > li > figure { margin-inline-start: 0; }
+
+figure { margin: 18px 0 26px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img {
+  display: block; margin: 0 auto; max-width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  box-shadow: 0 2px 10px rgba(31, 46, 29, .07);
+}
+figure.md img { max-width: min(620px, 100%); }
+figure.sm img { max-width: min(420px, 100%); }
+figure.col img { max-width: min(380px, 100%); }
+figure.phone img { max-width: min(330px, 100%); }
+figure.strip img { max-width: min(660px, 100%); }
+figure.pair { display: flex; gap: 18px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+figure.pair img { max-width: min(330px, 100%); margin: 0; }
+figure.pair figcaption { flex-basis: 100%; }
+figcaption { font-size: 14px; color: var(--text-2); margin-top: 10px; }
+figcaption b { color: var(--accent-ink); font-weight: 700; }
+
+.note {
+  border: 1px solid var(--tint-strong); border-inline-start: 5px solid var(--accent);
+  background: var(--tint); border-radius: 10px; padding: 14px 18px 4px; margin: 18px 0 22px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.note .note-title { display: block; font-weight: 700; color: var(--accent-ink); margin-bottom: 4px; }
+.note.warn { background: var(--warn-bg); border-color: #f0e1c2; border-inline-start-color: var(--warn-line); }
+.note.warn .note-title { color: #7a5513; }
+.note p:last-child, .note ul:last-child { margin-bottom: 10px; }
+
+.quote-msg {
+  background: #fff; border: 1px dashed var(--tint-strong); border-radius: 8px; padding: 8px 14px; margin: 6px 0 14px;
+  color: var(--text-2); font-size: 16px;
+}
+dl.msgs { margin: 0 0 18px; }
+dl.msgs dt { font-weight: 700; margin-top: 12px; }
+dl.msgs dd { margin: 2px 0 0; padding-inline-start: 18px; color: var(--text-2); }
+
+.faq h4 { margin-top: 24px; }
+.faq h4::before { content: "ש: "; color: var(--accent); }
+.faq .a { padding-inline-start: 22px; border-inline-start: 2px solid var(--tint-strong); }
+
+.contact-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin: 18px 0 24px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 30px;
+}
+.contact-card .k { font-size: 14px; color: var(--text-2); }
+.contact-card .v { font-size: 20px; font-weight: 700; color: var(--accent-ink); }
+
+.chapter-nav { display: flex; gap: 12px; justify-content: flex-start; margin-top: 44px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+  font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent);
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-ink); }
+.btn.ghost { background: #fff; color: var(--accent-ink); }
+.btn.ghost:hover { background: var(--tint); }
+
+.fab {
+  position: fixed; bottom: 22px; left: 22px; z-index: 30;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 10px 16px; border-radius: 999px; box-shadow: 0 4px 14px rgba(31, 46, 29, .25);
+}
+.fab:hover { background: var(--accent-ink); }
+.menu-btn { display: none; }
+
+.doc-footer { margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.doc-footer p { margin-bottom: 8px; }
+
+/* ---------- Phones and tablets ---------- */
+@media screen and (max-width: 980px) {
+  .layout { display: block; }
+  .side {
+    position: fixed; top: 0; right: 0; bottom: 0; height: auto; width: min(320px, 86vw); z-index: 50;
+    transform: translateX(105%); transition: transform .2s ease; box-shadow: -6px 0 24px rgba(0, 0, 0, .12);
+  }
+  body.menu-open .side { transform: translateX(0); }
+  body.menu-open .scrim { display: block; }
+  .scrim { display: none; position: fixed; inset: 0; background: rgba(31, 46, 29, .35); z-index: 40; }
+  html { scroll-padding-top: 70px; }
+  body { padding-top: 56px; }
+  .mtop {
+    display: flex; position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 35;
+    align-items: center; justify-content: space-between; padding: 0 12px;
+    background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line);
+  }
+  .mtop-logo img { height: 34px; width: auto; display: block; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--accent-ink); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; font: 600 15px "Assistant", "Segoe UI", Arial, sans-serif; cursor: pointer;
+  }
+  .cover { min-height: calc(100vh - 56px); }
+  ol.steps > li > figure { margin-inline-start: -44px; }
+  .content { padding: 0 18px 96px; }
+  .toc > ol { grid-template-columns: minmax(0, 1fr); }
+  h2 { font-size: 25px; }
+  h3 { font-size: 20px; }
+  .cover h1 { font-size: 32px; }
+  .cover .subtitle { font-size: 18px; }
+  .contact-card { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 16.5px; }
+  .fab { bottom: 16px; left: 16px; }
+}
+
+.pdf-btn { display: block; margin: 0 0 14px; padding: 9px 12px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+.pdf-btn:hover { background: var(--accent-ink); }
+.side a.pdf-btn, .side a.pdf-btn:hover { display: block; color: #fff; gap: 0; margin: 0 14px 14px; text-align: center; justify-content: center; }
+.cover .pdf-btn { display: inline-block; margin-top: 18px; padding: 10px 22px; }
+
+/* ---------- Print ---------- */
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+@media print {
+  body { background: #fff; font-size: 11.5pt; line-height: 1.6; }
+  .side, .fab, .menu-btn, .mtop, .scrim, .chapter-nav, .pdf-btn { display: none !important; }
+  .layout { display: block; }
+  .content { max-width: none; padding: 0; }
+  a { color: var(--accent-ink); text-decoration: none; }
+  .cover { min-height: 255mm; background: #fff; border: 0; padding: 20mm 10mm; break-after: page; page-break-after: always; }
+  .cover .cover-logo { width: 120mm; margin-bottom: 26mm; }
+  .cover .version { margin-bottom: 40mm; }
+  .toc { padding-top: 0; break-after: page; page-break-after: always; }
+  .toc > ol { display: block; }
+  .toc > ol > li { box-shadow: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 7px 0 6px; break-inside: avoid; }
+  .toc .toc-ch { font-size: 13pt; }
+  .toc ol ol { display: none; }
+  .toc-page { font-size: 12pt; }
+  .chapter { break-before: page; page-break-before: always; border-top: 0; margin-top: 0; padding-top: 0; }
+  .chapter-head { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+  h2 { font-size: 22pt; }
+  h3 { font-size: 15pt; margin-top: 22px; break-after: avoid; page-break-after: avoid; }
+  h4 { break-after: avoid; page-break-after: avoid; }
+  figure { margin: 10px 0 16px; }
+  figure img { max-height: 215mm; width: auto; box-shadow: none; }
+  figure.pair img { max-height: 110mm; }
+  .note, .contact-card, dl.msgs dt, ol.steps > li::before { break-inside: avoid; page-break-inside: avoid; }
+  .doc-footer { break-inside: avoid; }
+  ol.steps > li { break-inside: avoid-page; }
+  ol.steps > li:has(figure) { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="mtop"><button class="menu-btn" type="button" aria-controls="side" aria-expanded="false">☰ תפריט</button><a class="mtop-logo" href="#top"><img src="img/logo.png" alt="טריפוליום"></a></div>
+<div class="scrim" aria-hidden="true"></div>
+<div class="layout">
+<aside class="side" id="side" aria-label="מפתח עניינים">
+  <img class="side-logo" src="img/logo.png" alt="טריפוליום – בית מרקחת לצמחי מרפא">
+  <p class="side-title">מדריך למטפל · גרסה 1.0</p>
+  <a class="pdf-btn" href="trifolium-guide.pdf" download>⤓ הורדת המדריך כ־<bdi>PDF</bdi></a>
+  <ol>
+    <li><a href="#toc"><span class="num">≡</span><span>מפתח עניינים</span></a></li>
+    <li><a href="#ch-1"><span class="num">1</span><span>ברוכים הבאים</span></a></li>
+    <li><a href="#ch-2"><span class="num">2</span><span>כניסה ראשונה למערכת</span></a></li>
+    <li><a href="#ch-3"><span class="num">3</span><span>הרשמה חדשה ואישור</span></a></li>
+    <li><a href="#ch-4"><span class="num">4</span><span>דף הבית והניווט</span></a></li>
+    <li><a href="#ch-5"><span class="num">5</span><span>מטופלים</span></a></li>
+    <li><a href="#ch-6"><span class="num">6</span><span>הכנת פורמולה</span></a></li>
+    <li><a href="#ch-7"><span class="num">7</span><span>הפורמולות שלי</span></a></li>
+    <li><a href="#ch-8"><span class="num">8</span><span>מוצרי מדף</span></a></li>
+    <li><a href="#ch-9"><span class="num">9</span><span>הסל והתשלום</span></a></li>
+    <li><a href="#ch-10"><span class="num">10</span><span>מה המטופל רואה</span></a></li>
+    <li><a href="#ch-11"><span class="num">11</span><span>הזמנות בהמתנה</span></a></li>
+    <li><a href="#ch-12"><span class="num">12</span><span>ההזמנות שלי</span></a></li>
+    <li><a href="#ch-13"><span class="num">13</span><span>נקודות זכות</span></a></li>
+    <li><a href="#ch-14"><span class="num">14</span><span>פרטים אישיים וסיסמה</span></a></li>
+    <li><a href="#ch-15"><span class="num">15</span><span>הודעות שאתם והמטופלים מקבלים</span></a></li>
+    <li><a href="#ch-16"><span class="num">16</span><span>שכחתי סיסמה</span></a></li>
+    <li><a href="#ch-17"><span class="num">17</span><span>מה לא עבר מהמערכת הישנה</span></a></li>
+    <li><a href="#ch-18"><span class="num">18</span><span>שאלות נפוצות ופתרון בעיות</span></a></li>
+    <li><a href="#ch-19"><span class="num">19</span><span>יצירת קשר</span></a></li>
+  </ol>
+</aside>
+
+<main>
+<header class="cover" id="top">
+  <img class="cover-logo" src="img/logo.png" alt="טריפוליום – בית מרקחת לצמחי מרפא">
+  <hr class="rule">
+  <h1>מדריך למטפל: מערכת טריפוליום החדשה</h1>
+  <p class="subtitle">כל מה שצריך כדי לעבוד במערכת: כניסה, מטופלים, הכנת פורמולות, מוצרי מדף, תשלום, משלוח ונקודות זכות</p>
+  <div class="version">גרסה 1.0 · ינואר 2027</div>
+  <a class="pdf-btn" href="trifolium-guide.pdf" download>⤓ הורדת המדריך כ־<bdi>PDF</bdi></a>
+  <div class="contact-line">
+    <span class="ci">בית מרקחת טריפוליום</span><span class="sep">|</span><span class="ci">נוף 25, ערד</span><span class="sep">|</span><span class="ci">טלפון <span dir="ltr">077-200-2717</span></span><span class="sep">|</span><span class="ci"><bdi>order@trifolium.co.il</bdi></span>
+  </div>
+</header>
+
+<div class="content">
+
+<nav class="toc" id="toc" aria-labelledby="toc-title">
+  <h2 id="toc-title">מפתח עניינים</h2>
+  <p class="toc-intro">לחצו על פרק כדי לעבור אליו; בגרסה המודפסת מופיע מספר העמוד.</p>
+  <ol>
+    <li><a class="toc-ch" href="#ch-1"><span class="num">1</span><span class="t">ברוכים הבאים</span><span class="toc-page" data-for="ch-1"></span></a>
+      <ol>
+        <li><a href="#ch-1-1">1.1 מה השתנה</a></li>
+        <li><a href="#ch-1-2">1.2 איך לקרוא את המדריך</a></li>
+        <li><a href="#ch-1-3">1.3 מה צריך כדי לעבוד במערכת</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-2"><span class="num">2</span><span class="t">כניסה ראשונה למערכת</span><span class="toc-page" data-for="ch-2"></span></a>
+      <ol>
+        <li><a href="#ch-2-1">2.1 כניסה עם אימייל וסיסמה</a></li>
+        <li><a href="#ch-2-2">2.2 הודעות שעשויות להופיע בכניסה</a></li>
+        <li><a href="#ch-2-3">2.3 הרשמה מחודשת למי שעבר מהמערכת הישנה</a></li>
+        <li><a href="#ch-2-4">2.4 קישור שפג תוקפו או שכבר נוצל</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-3"><span class="num">3</span><span class="t">הרשמה חדשה ואישור</span><span class="toc-page" data-for="ch-3"></span></a>
+      <ol>
+        <li><a href="#ch-3-1">3.1 פתיחת טופס ההרשמה</a></li>
+        <li><a href="#ch-3-2">3.2 שלב 1 · פרטים אישיים</a></li>
+        <li><a href="#ch-3-3">3.3 שלב 2 · כתובת</a></li>
+        <li><a href="#ch-3-4">3.4 שלב 3 · פרטים מקצועיים</a></li>
+        <li><a href="#ch-3-5">3.5 שליחה ואישור החשבון</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-4"><span class="num">4</span><span class="t">דף הבית והניווט</span><span class="toc-page" data-for="ch-4"></span></a>
+      <ol>
+        <li><a href="#ch-4-1">4.1 דף הבית</a></li>
+        <li><a href="#ch-4-2">4.2 התפריט הראשי</a></li>
+        <li><a href="#ch-4-3">4.3 נקודות, סל, הזמנות בהמתנה ותפריט המשתמש</a></li>
+        <li><a href="#ch-4-4">4.4 המערכת בטלפון</a></li>
+        <li><a href="#ch-4-5">4.5 הודעות קופצות ועוד</a></li>
+        <li><a href="#ch-4-6">4.6 סרטוני הדרכה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-5"><span class="num">5</span><span class="t">מטופלים</span><span class="toc-page" data-for="ch-5"></span></a>
+      <ol>
+        <li><a href="#ch-5-1">5.1 איפה נמצאים המטופלים</a></li>
+        <li><a href="#ch-5-2">5.2 הוספת מטופל חדש</a></li>
+        <li><a href="#ch-5-3">5.3 עריכת פרטי מטופל</a></li>
+        <li><a href="#ch-5-4">5.4 מטופל שנוטל תרופות: הצהרת בטיחות</a></li>
+        <li><a href="#ch-5-5">5.5 הריון והנקה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-6"><span class="num">6</span><span class="t">הכנת פורמולה</span><span class="toc-page" data-for="ch-6"></span></a>
+      <ol>
+        <li><a href="#ch-6-1">6.1 שלושת השלבים</a></li>
+        <li><a href="#ch-6-2">6.2 שלב 1 · בחירת מטופל</a></li>
+        <li><a href="#ch-6-3">6.3 שלב 2 · סוג הפורמולה והנפח</a></li>
+        <li><a href="#ch-6-4">6.4 שם הפורמולה והשם למדבקה</a></li>
+        <li><a href="#ch-6-5">6.5 הוספת רכיבים</a></li>
+        <li><a href="#ch-6-6">6.6 אינטראקציה עם תרופות ומגבלות שימוש</a></li>
+        <li><a href="#ch-6-7">6.7 פורמולה מוכנה כנקודת התחלה</a></li>
+        <li><a href="#ch-6-8">6.8 הנחיות לבית המרקחת ולמטופל</a></li>
+        <li><a href="#ch-6-9">6.9 להמשיך, לשמור או להעביר להמתנה</a></li>
+        <li><a href="#ch-6-10">6.10 שלב 3 · אישור והוספה לסל</a></li>
+        <li><a href="#ch-6-11">6.11 שמירת פורמולה בלי מטופל</a></li>
+        <li><a href="#ch-6-12">6.12 פורמולה שנשארה באמצע</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-7"><span class="num">7</span><span class="t">הפורמולות שלי</span><span class="toc-page" data-for="ch-7"></span></a>
+      <ol>
+        <li><a href="#ch-7-1">7.1 הרשימה שלכם</a></li>
+        <li><a href="#ch-7-2">7.2 טעינת פורמולה להזמנה</a></li>
+        <li><a href="#ch-7-3">7.3 עריכה ומחיקה</a></li>
+        <li><a href="#ch-7-4">7.4 פורמולות מערכת</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-8"><span class="num">8</span><span class="t">מוצרי מדף</span><span class="toc-page" data-for="ch-8"></span></a>
+      <ol>
+        <li><a href="#ch-8-1">8.1 הקטלוג: חיפוש וסינון</a></li>
+        <li><a href="#ch-8-2">8.2 דף המוצר</a></li>
+        <li><a href="#ch-8-3">8.3 הוספה לסל ובחירת מטופל</a></li>
+        <li><a href="#ch-8-4">8.4 מבצע המדף</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-9"><span class="num">9</span><span class="t">הסל והתשלום</span><span class="toc-page" data-for="ch-9"></span></a>
+      <ol>
+        <li><a href="#ch-9-1">9.1 הסל ושורות ההזמנה</a></li>
+        <li><a href="#ch-9-2">9.2 שלוש בחירות לפני ההזמנה</a></li>
+        <li><a href="#ch-9-3">9.3 מי משלם</a></li>
+        <li><a href="#ch-9-4">9.4 ההטבה כשהמטופל משלם</a></li>
+        <li><a href="#ch-9-5">9.5 אופן המשלוח</a></li>
+        <li><a href="#ch-9-6">9.6 ייפוי כוח לשליח</a></li>
+        <li><a href="#ch-9-7">9.7 מימוש נקודות זכות</a></li>
+        <li><a href="#ch-9-8">9.8 סיכום ההזמנה וכפתור ההזמנה</a></li>
+        <li><a href="#ch-9-9">9.9 מה קורה אחרי הלחיצה</a></li>
+        <li><a href="#ch-9-10">9.10 תשלום בהקפה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-10"><span class="num">10</span><span class="t">מה המטופל רואה</span><span class="toc-page" data-for="ch-10"></span></a>
+      <ol>
+        <li><a href="#ch-10-1">10.1 הקישור בוואטסאפ</a></li>
+        <li><a href="#ch-10-2">10.2 כתובת למשלוח וייפוי כוח</a></li>
+        <li><a href="#ch-10-3">10.3 דף התשלום, במחשב ובטלפון</a></li>
+        <li><a href="#ch-10-4">10.4 אחרי התשלום</a></li>
+        <li><a href="#ch-10-5">10.5 כשאתם משלמים והמשלוח למטופל</a></li>
+        <li><a href="#ch-10-6">10.6 כשתוקף הקישור פג</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-11"><span class="num">11</span><span class="t">הזמנות בהמתנה</span><span class="toc-page" data-for="ch-11"></span></a>
+      <ol>
+        <li><a href="#ch-11-1">11.1 מה זה הזמנות בהמתנה</a></li>
+        <li><a href="#ch-11-2">11.2 איך מעבירים להמתנה</a></li>
+        <li><a href="#ch-11-3">11.3 מה עושים עם שורה בהמתנה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-12"><span class="num">12</span><span class="t">ההזמנות שלי</span><span class="toc-page" data-for="ch-12"></span></a>
+      <ol>
+        <li><a href="#ch-12-1">12.1 רשימת ההזמנות</a></li>
+        <li><a href="#ch-12-2">12.2 הסטטוסים</a></li>
+        <li><a href="#ch-12-3">12.3 דף ההזמנה</a></li>
+        <li><a href="#ch-12-4">12.4 ביטול הזמנה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-13"><span class="num">13</span><span class="t">נקודות זכות</span><span class="toc-page" data-for="ch-13"></span></a>
+      <ol>
+        <li><a href="#ch-13-1">13.1 איך צוברים</a></li>
+        <li><a href="#ch-13-2">13.2 איך מממשים</a></li>
+        <li><a href="#ch-13-3">13.3 תנועות הארנק</a></li>
+        <li><a href="#ch-13-4">13.4 נקודות וביטול הזמנה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-14"><span class="num">14</span><span class="t">פרטים אישיים וסיסמה</span><span class="toc-page" data-for="ch-14"></span></a>
+      <ol>
+        <li><a href="#ch-14-1">14.1 עריכת פרטים אישיים</a></li>
+        <li><a href="#ch-14-2">14.2 כתובות למשלוח</a></li>
+        <li><a href="#ch-14-3">14.3 שינוי סיסמה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-15"><span class="num">15</span><span class="t">הודעות שאתם והמטופלים מקבלים</span><span class="toc-page" data-for="ch-15"></span></a>
+      <ol>
+        <li><a href="#ch-15-1">15.1 הודעות בוואטסאפ</a></li>
+        <li><a href="#ch-15-2">15.2 מיילים אליכם</a></li>
+        <li><a href="#ch-15-3">15.3 מסמכים חשבונאיים</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-16"><span class="num">16</span><span class="t">שכחתי סיסמה</span><span class="toc-page" data-for="ch-16"></span></a>
+      <ol>
+        <li><a href="#ch-16-1">16.1 בקשת קישור לאיפוס</a></li>
+        <li><a href="#ch-16-2">16.2 בחירת סיסמה חדשה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-17"><span class="num">17</span><span class="t">מה לא עבר מהמערכת הישנה</span><span class="toc-page" data-for="ch-17"></span></a>
+      <ol>
+        <li><a href="#ch-17-1">17.1 מה לא עבר</a></li>
+        <li><a href="#ch-17-2">17.2 קישורים מהמערכת הישנה</a></li>
+        <li><a href="#ch-17-3">17.3 מה תמצאו במערכת החדשה</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-18"><span class="num">18</span><span class="t">שאלות נפוצות ופתרון בעיות</span><span class="toc-page" data-for="ch-18"></span></a>
+      <ol>
+        <li><a href="#ch-18-1">18.1 כניסה וחשבון</a></li>
+        <li><a href="#ch-18-2">18.2 פורמולות והזמנות</a></li>
+        <li><a href="#ch-18-3">18.3 תשלום, משלוח ונקודות</a></li>
+      </ol></li>
+    <li><a class="toc-ch" href="#ch-19"><span class="num">19</span><span class="t">יצירת קשר</span><span class="toc-page" data-for="ch-19"></span></a>
+      <ol>
+        <li><a href="#ch-19-1">19.1 פרטי בית המרקחת</a></li>
+        <li><a href="#ch-19-2">19.2 טופס יצירת קשר</a></li>
+      </ol></li>
+  </ol>
+</nav>
+
+<!-- ===================== Chapter 1 ===================== -->
+<section id="ch-1" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 1 · ברוכים הבאים</h2>
+    <p class="lead">טריפוליום עברה למערכת חדשה. המדריך הזה ילווה אתכם מהכניסה הראשונה ועד ההזמנה הראשונה, צעד אחר צעד.</p>
+  </div>
+
+  <section class="sub" id="ch-1-1">
+    <h3>1.1 מה השתנה</h3>
+    <p>המערכת החדשה מרכזת במקום אחד את כל מה שאתם צריכים כדי להזמין עבור המטופלים שלכם: הכנת פורמולות אישיות, מוצרי מדף, מעקב אחר הזמנות ונקודות זכות. הכניסה היא באימייל ובסיסמה בלבד, ומי שעבר מהמערכת הישנה נרשם מחדש פעם אחת, בטופס קצר שכבר ממולא בפרטים שלו. מעכשיו כל הזמנה חדשה נעשית במערכת החדשה.</p>
+    <p>מה תמצאו במערכת:</p>
+    <ul>
+      <li><strong>הכנת פורמולה בשלושה שלבים</strong>: בוחרים מטופל, מרכיבים את הפורמולה ומאשרים. אפשר להתחיל מפורמולה מוכנה של צוות טריפוליום או מפורמולה ששמרתם.</li>
+      <li><strong>הפורמולות שלי</strong>: ספרייה אישית של פורמולות שמורות, לטעינה מהירה בהזמנה הבאה.</li>
+      <li><strong>מי משלם, לבחירתכם</strong>: אתם משלמים בכרטיס אשראי, או שהמטופל מקבל קישור לתשלום בוואטסאפ ומשלם בעצמו.</li>
+      <li><strong>ייפוי כוח לשליח בחתימה דיגיטלית</strong>: חותמים על המסך, בלי נייר.</li>
+      <li><strong>הזמנות בהמתנה</strong>: מקום לשמור בו פריטים שעוד לא הגיע הזמן להזמין.</li>
+      <li><strong>מעקב אחר כל הזמנה</strong>: סטטוס, ציר זמן, חברת השליחויות ומספר המעקב, ומסמכים חשבונאיים להורדה.</li>
+      <li><strong>ארנק נקודות זכות</strong>: כל צבירה וכל מימוש, במקום אחד.</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-1-2">
+    <h3>1.2 איך לקרוא את המדריך</h3>
+    <ul>
+      <li>הפרקים מסודרים לפי סדר העבודה: קודם כניסה והיכרות, אחר כך מטופלים, פורמולות, סל ותשלום, ובסוף מעקב, נקודות ושאלות נפוצות.</li>
+      <li>שמות של כפתורים, שדות ומסכים כתובים כאן בדיוק כפי שהם מופיעים במערכת, בהדגשה ובמירכאות, למשל <span class="ui">"כניסה למערכת"</span>.</li>
+      <li>הוראות מחולקות לצעדים ממוספרים. צילום מסך מופיע מיד אחרי הצעד שהוא מציג.</li>
+      <li>בתיבות <strong>טיפ</strong> תמצאו קיצורי דרך, ובתיבות <strong>שימו לב</strong> דברים שקל לטעות בהם.</li>
+      <li>צילומי המסך צולמו עם נתוני הדגמה (מטפלת הדגמה והמטופלים שלה). המחירים, האחוזים ודמי המשלוח שבהם להמחשה בלבד.</li>
+    </ul>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>אחוזי ההנחה, דמי המשלוח ואחוז הצבירה נקבעים על ידי בית המרקחת ועשויים להשתנות. המספרים שרואים בצילומי המסך (מחירים, הנחות, דמי משלוח) הם דוגמאות בלבד, והערכים העדכניים מופיעים תמיד במערכת עצמה. בכל מקום כזה נראה לכם איפה במערכת רואים אותם.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-1-3">
+    <h3>1.3 מה צריך כדי לעבוד במערכת</h3>
+    <ul>
+      <li>מחשב, טאבלט או טלפון עם דפדפן אינטרנט. אין מה להתקין.</li>
+      <li>כתובת המערכת: <bdi>my.trifolium.co.il</bdi></li>
+      <li>כתובת האימייל שרשומה אצלנו. היא שם המשתמש שלכם.</li>
+      <li>למטופלים שישלמו בעצמם: מספר טלפון נייד בכרטיס המטופל, כדי שקישור התשלום יגיע אליהם בוואטסאפ.</li>
+    </ul>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-2">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 2 ===================== -->
+<section id="ch-2" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 2 · כניסה ראשונה למערכת</h2>
+    <p class="lead">נכנסים עם כתובת האימייל וסיסמה. מי שעבר מהמערכת הישנה ועוד לא בחר סיסמה במערכת החדשה, יעבור קודם הרשמה מחודשת קצרה.</p>
+  </div>
+
+  <section class="sub" id="ch-2-1">
+    <h3>2.1 כניסה עם אימייל וסיסמה</h3>
+    <ol class="steps">
+      <li>פתחו את כתובת המערכת, <bdi>my.trifolium.co.il</bdi>. נפתח מסך הכניסה, <span class="ui">"מערכת רוקחית – בית מרקחת טריפוליום"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/008-login.png" alt="מסך הכניסה למערכת עם שדות אימייל וסיסמה וכפתור כניסה למערכת">
+          <figcaption><b>איור 2.1</b> · מסך הכניסה</figcaption>
+        </figure>
+      </li>
+      <li>בשדה <span class="ui">"אימייל"</span> הקלידו את כתובת האימייל שלכם.</li>
+      <li>בשדה <span class="ui">"סיסמה"</span> הקלידו את הסיסמה. כדי לראות מה הקלדתם, לחצו על סמל העין שבתוך השדה.</li>
+      <li>לחצו <span class="ui">"כניסה למערכת"</span>. אחרי רגע ייפתח דף הבית.
+        <figure>
+          <img loading="lazy" src="img/shots/009-login-filled-hl.png" alt="מסך הכניסה עם אימייל וסיסמה ממולאים, הכפתור כניסה למערכת מסומן">
+          <figcaption><b>איור 2.2</b> · אחרי מילוי הפרטים לוחצים "כניסה למערכת"</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>הכניסה היא <strong>באימייל בלבד</strong>. קוד הלקוח מהמערכת הישנה כבר לא מכניס למערכת. מי שמקליד בשדה משהו שאינו כתובת אימייל יקבל את ההודעה <span class="ui">"יש להיכנס עם כתובת האימייל שלכם."</span></p>
+    </aside>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>המערכת זוכרת את הכניסה שלכם במכשיר, כך שלא תצטרכו להקליד את הסיסמה בכל פעם. במחשב משותף התנתקו בסוף העבודה: <span class="ui">"התנתק"</span> בתפריט המשתמש (פרק 4).</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-2-2">
+    <h3>2.2 הודעות שעשויות להופיע בכניסה</h3>
+    <dl class="msgs">
+      <dt>"האימייל או הסיסמה לא תואמים…"</dt>
+      <dd>אחד הפרטים שגוי. בדקו את האימייל ואת הסיסמה ונסו שוב, או לחצו <span class="ui">"שכחתי סיסמה"</span> (פרק 16).</dd>
+      <dt>"הבקשה שלך עדיין בבדיקה אצלנו…"</dt>
+      <dd>נרשמתם כמטפלים חדשים והבקשה עוד לא אושרה. ברגע שתאושר תקבלו מייל.</dd>
+      <dt>"החשבון הזה מושהה כרגע…" או "החשבון הזה הועבר לארכיון…"</dt>
+      <dd>אי אפשר להיכנס לחשבון הזה כרגע. צרו קשר עם בית המרקחת (פרק 19).</dd>
+      <dt>"וואו, איזה קצב! יותר מדי ניסיונות התחברות…"</dt>
+      <dd>אחרי 5 ניסיונות כושלים המערכת מבקשת להמתין. ההודעה אומרת כמה שניות לחכות לפני ניסיון נוסף.</dd>
+    </dl>
+  </section>
+
+  <section class="sub" id="ch-2-3">
+    <h3>2.3 הרשמה מחודשת למי שעבר מהמערכת הישנה</h3>
+    <p>הסיסמה מהמערכת הישנה לא עברה למערכת החדשה. לכן מטפלים שעברו מהמערכת הישנה נרשמים מחדש, פעם אחת. זה קצר: הטופס כבר ממולא בפרטים שיש לנו, ונשאר רק לבדוק אותם ולבחור סיסמה חדשה.</p>
+    <ol class="steps">
+      <li>במסך הכניסה הקלידו את כתובת האימייל שרשומה אצלנו. בשדה <span class="ui">"סיסמה"</span> הקלידו את מה שאתם זוכרים, למשל את הסיסמה הישנה, ולחצו <span class="ui">"כניסה למערכת"</span>.</li>
+      <li>נפתח המסך <span class="ui">"ברוכים הבאים למערכת החדשה שלנו"</span>. לחצו <span class="ui">"שלחו לי לינק להרשמה מחודשת"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/011-rereg-welcome-hl.png" alt="מסך ברוכים הבאים למערכת החדשה שלנו, הכפתור שלחו לי לינק להרשמה מחודשת מסומן">
+          <figcaption><b>איור 2.3</b> · מסך הפתיחה למי שעבר מהמערכת הישנה</figcaption>
+        </figure>
+      </li>
+      <li>יופיע המסך <span class="ui">"בדקו את תיבת הדוא״ל"</span>. פתחו את המייל שהגיע אליכם, בנושא <span class="ui">"ההרשמה למערכת החדשה של טריפוליום"</span>, ולחצו על הקישור שבו.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/012-rereg-sent.png" alt="מסך בדקו את תיבת הדוא״ל אחרי שליחת הקישור להרשמה המחודשת">
+          <figcaption><b>איור 2.4</b> · הקישור נשלח לאימייל שלכם</figcaption>
+        </figure>
+      </li>
+      <li>נפתח הטופס <span class="ui">"ברוכים השבים – הרשמה למערכת החדשה"</span>, בשלושה שלבים: <span class="ui">"פרטים אישיים"</span>, <span class="ui">"כתובת"</span> ו<span class="ui">"פרטים מקצועיים"</span>. בשלב הראשון בדקו את הפרטים, השלימו מה שחסר (למשל <span class="ui">"תאריך לידה"</span>) ובחרו סיסמה חדשה בשדות <span class="ui">"סיסמה"</span> ו<span class="ui">"אימות סיסמה"</span>. לחצו <span class="ui">"המשך"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/013-rereg-form-step1.png" alt="שלב פרטים אישיים בטופס ההרשמה המחודשת, עם שם, מספר זהות וטלפון ממולאים ושדות סיסמה ריקים">
+          <figcaption><b>איור 2.5</b> · שלב 1: הפרטים כבר ממולאים, ונשאר לבחור סיסמה</figcaption>
+        </figure>
+      </li>
+      <li>בשלב <span class="ui">"כתובת"</span> בדקו את הכתובת ולחצו <span class="ui">"המשך"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/014-rereg-form-step2.png" alt="שלב כתובת בטופס ההרשמה המחודשת, עם עיר ורחוב ממולאים">
+          <figcaption><b>איור 2.6</b> · שלב 2: הכתובת</figcaption>
+        </figure>
+      </li>
+      <li>בשלב <span class="ui">"פרטים מקצועיים"</span> בדקו את סוג הטיפול ואת תחומי ההתמחות. צירוף תעודה כאן אינו חובה; אם יש לכם תעודה מעודכנת, נשמח שתצרפו אותה.</li>
+      <li>לחצו <span class="ui">"סיום ההרשמה"</span>. זהו: אתם בפנים, ודף הבית נפתח מיד, בלי המתנה לאישור. מייל בנושא <span class="ui">"ברוך השב לטריפוליום"</span> יגיע אליכם בהמשך.
+        <figure>
+          <img loading="lazy" src="img/shots/016-rereg-form-step3-hl.png" alt="שלב פרטים מקצועיים בטופס ההרשמה המחודשת, הכפתור סיום ההרשמה מסומן">
+          <figcaption><b>איור 2.7</b> · שלב 3: הפרטים המקצועיים והכפתור "סיום ההרשמה"</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <ul>
+        <li>הקישור במייל תקף <strong>7 ימים</strong> ועובד <strong>פעם אחת בלבד</strong>.</li>
+        <li>הסיסמה בטופס הזה צריכה לעמוד בדרישות שמופיעות מתחת לשדה: <span class="ui">"לפחות 8 תווים"</span>, <span class="ui">"אות גדולה (<bdi>A-Z</bdi>)"</span> ו<span class="ui">"ספרה"</span>. כל דרישה מסומנת ברגע שהיא מתקיימת.</li>
+        <li>כתובת האימייל מוצגת בטופס ואי אפשר לשנות אותה. לשינוי האימייל פנו למשרד.</li>
+      </ul>
+    </aside>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>המייל לא הגיע? בדקו את תיקיית הספאם, או נסו שוב בעוד כמה דקות. בקשה חוזרת בתוך דקה אחת לא שולחת מייל נוסף.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-2-4">
+    <h3>2.4 קישור שפג תוקפו או שכבר נוצל</h3>
+    <p>אם עברו יותר מ־7 ימים, או שכבר השתמשתם בקישור, הוא יוביל למסך <span class="ui">"הקישור כבר לא בתוקף"</span>. אפשר לבקש קישור חדש מאותו מסך:</p>
+    <ol class="steps">
+      <li>בשדה <span class="ui">"כתובת דוא״ל"</span> הקלידו את כתובת האימייל שלכם.</li>
+      <li>לחצו <span class="ui">"שלחו לי קישור חדש"</span>, ופתחו את המייל החדש.
+        <figure>
+          <img loading="lazy" src="img/shots/017-rereg-link-expired.png" alt="מסך הקישור כבר לא בתוקף עם שדה כתובת דוא״ל וכפתור שלחו לי קישור חדש">
+          <figcaption><b>איור 2.8</b> · בקשת קישור חדש להרשמה המחודשת</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>אפשר גם פשוט לחזור למסך הכניסה ולהתחיל שוב מצעד 1 של סעיף 2.3.</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-3">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 3 ===================== -->
+<section id="ch-3" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 3 · הרשמה חדשה ואישור</h2>
+    <p class="lead">מטפלים וסטודנטים חדשים נרשמים בטופס בן שלושה שלבים. צוות בית המרקחת בודק כל בקשה ידנית ומעדכן במייל.</p>
+  </div>
+
+  <section class="sub" id="ch-3-1">
+    <h3>3.1 פתיחת טופס ההרשמה</h3>
+    <p>במסך הכניסה לחצו <span class="ui">"אין לכם חשבון? לחצו להרשמה"</span>. נפתח הטופס <span class="ui">"מערכת טריפוליום – רישום למערכת הרוקחית"</span>. בראש הטופס מופיעים שלושת השלבים: <span class="ui">"פרטים אישיים"</span>, <span class="ui">"כתובת"</span> ו<span class="ui">"פרטים מקצועיים"</span>. אפשר ללחוץ על שלב שכבר מילאתם כדי לחזור אליו.</p>
+  </section>
+
+  <section class="sub" id="ch-3-2">
+    <h3>3.2 שלב 1 · פרטים אישיים</h3>
+    <ol class="steps">
+      <li>מלאו את כל השדות המסומנים בכוכבית: <span class="ui">"שם פרטי"</span>, <span class="ui">"שם משפחה"</span>, <span class="ui">"תאריך לידה"</span>, <span class="ui">"מספר זהות"</span> (9 ספרות), <span class="ui">"כתובת דוא״ל"</span> ו<span class="ui">"טלפון"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/001-register-step1.png" alt="שלב פרטים אישיים בטופס ההרשמה, ריק">
+          <figcaption><b>איור 3.1</b> · שלב 1 בטופס ההרשמה</figcaption>
+        </figure>
+      </li>
+      <li>בחרו סיסמה והקלידו אותה שוב בשדה <span class="ui">"אימות סיסמה"</span>. מתחת לשדה מופיעה רשימת דרישות שמתעדכנת תוך כדי הקלדה: <span class="ui">"לפחות 8 תווים"</span>, <span class="ui">"אות גדולה (<bdi>A-Z</bdi>)"</span> ו<span class="ui">"ספרה"</span>.</li>
+      <li>לחצו <span class="ui">"המשך"</span>. אם חסר משהו, השדה יסומן והטופס יישאר בשלב הזה עד שתתקנו.
+        <figure>
+          <img loading="lazy" src="img/shots/002-register-step1-errors.png" alt="שלב פרטים אישיים עם הודעות שגיאה מתחת לשדות החובה שלא מולאו">
+          <figcaption><b>איור 3.2</b> · כך נראים שדות חובה שלא מולאו</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>ההרשמה מותרת מגיל 18 בלבד.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-3-3">
+    <h3>3.3 שלב 2 · כתובת</h3>
+    <ol class="steps">
+      <li>בשדה <span class="ui">"עיר"</span> התחילו להקליד ובחרו את העיר מהרשימה שנפתחת.
+        <figure>
+          <img loading="lazy" src="img/shots/004-register-step2-city-list.png" alt="שלב כתובת בטופס ההרשמה, רשימת הערים פתוחה אחרי הקלדה">
+          <figcaption><b>איור 3.3</b> · בוחרים עיר מתוך הרשימה</figcaption>
+        </figure>
+      </li>
+      <li>בשדה <span class="ui">"רחוב"</span> בחרו את הרחוב מהרשימה של העיר. השדה נפתח רק אחרי שבחרתם עיר.</li>
+      <li>מלאו <span class="ui">"מספר בית"</span>, ואם צריך גם <span class="ui">"דירה"</span>, <span class="ui">"קומה"</span> ו<span class="ui">"כניסה"</span>. לחצו <span class="ui">"המשך"</span>.</li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-3-4">
+    <h3>3.4 שלב 3 · פרטים מקצועיים</h3>
+    <p>בשדה <span class="ui">"אני:"</span> בחרו <span class="ui">"סטודנט"</span> או <span class="ui">"מטפל/ת"</span>. השדות שמופיעים אחר כך תלויים בבחירה.</p>
+    <h4>סטודנטים</h4>
+    <ul>
+      <li><span class="ui">"שם המכללה"</span> (חובה), <span class="ui">"שם המורה"</span> ו<span class="ui">"שם מנהל/ת המגמה"</span>.</li>
+      <li><span class="ui">"סוג טיפול"</span> (חובה).</li>
+      <li><span class="ui">"אישור לימודים מהמכללה"</span>: העלאת קובץ.</li>
+      <li>תיבת הסימון <span class="ui">"אני בסטאז' מטפלים של המכללה"</span>, אם זה המצב.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/006-register-step3-student.png" alt="שלב פרטים מקצועיים כשנבחר סטודנט: שם המכללה, סוג טיפול, העלאת אישור לימודים ותיבת סטאז'">
+      <figcaption><b>איור 3.4</b> · שלב 3 לסטודנטים</figcaption>
+    </figure>
+    <h4>מטפלים</h4>
+    <ul>
+      <li><span class="ui">"שנת סיום הלימודים"</span> (חובה) ו<span class="ui">"סוג טיפול"</span> (חובה).</li>
+      <li><span class="ui">"תחומי התמחות"</span>: אפשר לבחור כמה. מי שבוחר <span class="ui">"אחר"</span> מתבקש לפרט.</li>
+      <li><span class="ui">"קובץ תעודת הסמכה"</span>: העלאת קובץ.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/007-register-step3-therapist.png" alt="שלב פרטים מקצועיים כשנבחר מטפל/ת: שנת סיום הלימודים, סוג טיפול, תחומי התמחות והעלאת תעודה">
+      <figcaption><b>איור 3.5</b> · שלב 3 למטפלים</figcaption>
+    </figure>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>בהרשמה חדשה צריך לצרף <strong>לפחות קובץ תעודה אחד</strong>. אפשר לגרור את הקבצים לתיבה או ללחוץ עליה כדי לבחור אותם:</p>
+      <ul>
+        <li>עד 5 קבצים;</li>
+        <li>כל קובץ עד 10 מגה־בייט;</li>
+        <li>סוגי קבצים: <bdi>PDF</bdi>, <bdi>JPG</bdi>, <bdi>PNG</bdi>, <bdi>WEBP</bdi>, <bdi>HEIC</bdi> או <bdi>HEIF</bdi>.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-3-5">
+    <h3>3.5 שליחה ואישור החשבון</h3>
+    <ol class="steps">
+      <li>לחצו <span class="ui">"שלח לאישור"</span>. המערכת בודקת שוב את כל השלבים, ואם משהו חסר היא תחזיר אתכם לשלב שבו צריך לתקן.</li>
+      <li>יופיע המסך <span class="ui">"הבקשה נשלחה לאישור"</span>, עם סיכום של הפרטים שקיבלנו. במקביל יגיע אליכם מייל בנושא <span class="ui">"בקשת ההרשמה שלך התקבלה — טריפוליום"</span>.</li>
+      <li>צוות בית המרקחת בודק את הבקשה ידנית. כשהחשבון מאושר תקבלו מייל בנושא <span class="ui">"אושרת לטריפוליום — ברוך הבא!"</span>, ואליו מצורף המדריך הזה. מאותו רגע אפשר להיכנס למערכת (פרק 2).</li>
+    </ol>
+    <p>אם נצטרך פרטים נוספים, או שהבקשה לא תאושר, תקבלו מייל בנושא <span class="ui">"עדכון בנוגע לבקשת הרישום שלך"</span>, עם הסבר.</p>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>ההרשמה לא מכניסה אתכם למערכת מיד. עד שהבקשה תאושר, ניסיון כניסה יציג את ההודעה <span class="ui">"הבקשה שלך עדיין בבדיקה אצלנו…"</span>.</p>
+    </aside>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-4">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 4 ===================== -->
+<section id="ch-4" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 4 · דף הבית והניווט</h2>
+    <p class="lead">היכרות עם המסך: מאיפה מגיעים לכל דבר, במחשב ובטלפון.</p>
+  </div>
+
+  <section class="sub" id="ch-4-1">
+    <h3>4.1 דף הבית</h3>
+    <p>אחרי הכניסה נפתח דף הבית. בראשו ברכה לפי שעת היום והשם הפרטי שלכם, ומתחתיה ארבעה קיצורי דרך:</p>
+    <ul>
+      <li><span class="ui">"מוצרי מדף"</span>: הקטלוג של המוצרים המוכנים (פרק 8).</li>
+      <li><span class="ui">"הכנת פורמולה"</span>: הכנת פורמולה אישית (פרק 6).</li>
+      <li><span class="ui">"ההזמנות שלי"</span>: מעקב וסטטוסים (פרק 12).</li>
+      <li><span class="ui">"הנקודות שלי"</span>: יתרת הנקודות, ולחיצה פותחת את הארנק (פרק 13).</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/020-home.png" alt="דף הבית: התפריט העליון, ברכה בשם הפרטי וארבעה קיצורי דרך">
+      <figcaption><b>איור 4.1</b> · דף הבית במחשב</figcaption>
+    </figure>
+    <p>כשיש תוכן, מופיעים בהמשך דף הבית גם <span class="ui">"עדכונים ואירועים"</span> ו<span class="ui">"מאמרים מקצועיים"</span>. הקישור <span class="ui">"לכל המאמרים"</span> פותח את ספריית המאמרים.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/025-home-articles.png" alt="רצועת מאמרים מקצועיים בדף הבית עם הקישור לכל המאמרים">
+      <figcaption><b>איור 4.2</b> · מאמרים מקצועיים בדף הבית</figcaption>
+    </figure>
+    <p>לדף הבית חוזרים בכל רגע בלחיצה על הלוגו שבמרכז הסרגל העליון.</p>
+  </section>
+
+  <section class="sub" id="ch-4-2">
+    <h3>4.2 התפריט הראשי</h3>
+    <p>בצד ימין של הסרגל העליון ארבעה קישורים קבועים: <span class="ui">"מוצרי מדף"</span>, <span class="ui">"הכנת פורמולה"</span>, <span class="ui">"ההזמנות שלי"</span> ו<span class="ui">"הפורמולות שלי"</span>.</p>
+    <figure class="strip">
+      <img loading="lazy" src="img/shots/021-header-main-menu-hl.png" alt="התפריט הראשי בסרגל העליון, ארבעת הקישורים מסומנים">
+      <figcaption><b>איור 4.3</b> · התפריט הראשי</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-4-3">
+    <h3>4.3 נקודות, סל, הזמנות בהמתנה ותפריט המשתמש</h3>
+    <p>בצד שמאל של הסרגל העליון:</p>
+    <ul>
+      <li><strong>יתרת הנקודות</strong>: מטבע ולידו היתרה. לחיצה פותחת את <span class="ui">"תנועות הארנק שלי"</span>.</li>
+      <li><strong>תפריט המשתמש</strong>: השם שלכם. לחיצה פותחת את <span class="ui">"עריכת פרטים אישיים"</span> ואת <span class="ui">"התנתק"</span>.</li>
+      <li><strong>סל הקניות</strong>: סמל העגלה, ועליו מספר השורות שבסל.</li>
+      <li><strong>הזמנות בהמתנה</strong>: סמל הדף עם השעון, ועליו מספר השורות שממתינות.</li>
+    </ul>
+    <figure class="strip">
+      <img loading="lazy" src="img/shots/022-header-icons-hl.png" alt="צד שמאל של הסרגל העליון: הנקודות, הסל וההזמנות בהמתנה מסומנים">
+      <figcaption><b>איור 4.4</b> · הנקודות, הסל וההזמנות בהמתנה</figcaption>
+    </figure>
+    <figure class="md">
+      <img loading="lazy" src="img/shots/023-user-menu.png" alt="תפריט המשתמש פתוח עם עריכת פרטים אישיים והתנתק">
+      <figcaption><b>איור 4.5</b> · תפריט המשתמש</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>לא בטוחים מה סמל עושה? העבירו עליו את העכבר, ויופיע הסבר קצר, למשל <span class="ui">"סל הקניות"</span> או <span class="ui">"הזמנות בהמתנה"</span>.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-4-4">
+    <h3>4.4 המערכת בטלפון</h3>
+    <p>בטלפון אותו תוכן מסודר אחרת:</p>
+    <ul>
+      <li><strong>סרגל תחתון</strong> עם <span class="ui">"ראשי"</span>, <span class="ui">"מוצרים"</span>, הכפתור המרכזי <span class="ui">"רקיחה"</span> (הכנת פורמולה), <span class="ui">"הזמנות"</span> ו<span class="ui">"סל"</span>.</li>
+      <li><strong>תפריט צד</strong>: לחצו על סמל שלושת הקווים (☰) בפינה. בראש התפריט השם שלכם ויתרת הנקודות. מתחת: <span class="ui">"ניווט"</span> עם ארבעת הקישורים הראשיים, ו<span class="ui">"החשבון שלי"</span> עם <span class="ui">"סל הקניות"</span>, <span class="ui">"הזמנות בהמתנה"</span>, <span class="ui">"צור קשר"</span>, <span class="ui">"עריכת פרטים אישיים"</span> ו<span class="ui">"התנתק"</span>.</li>
+      <li>בזמן הכנת פורמולה הסרגל התחתון מתחלף בסרגל של שלבי ההכנה.</li>
+    </ul>
+    <figure class="pair">
+      <img loading="lazy" src="img/shots/110-mobile-home.png" alt="דף הבית בטלפון עם קיצורי הדרך והסרגל התחתון">
+      <img loading="lazy" src="img/shots/111-mobile-drawer.png" alt="תפריט הצד בטלפון עם ניווט, החשבון שלי והתנתק">
+      <figcaption><b>איור 4.6</b> · בטלפון: דף הבית והסרגל התחתון, ותפריט הצד</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-4-5">
+    <h3>4.5 הודעות קופצות ועוד</h3>
+    <ul>
+      <li><strong>הודעות קופצות</strong>: אחרי פעולה בסל מופיעה לרגע הודעה בתחתית המסך, למשל <span class="ui">"המוצר נוסף לסל"</span> עם הקישור <span class="ui">"צפה בסל"</span>. אחרי הסרת פריט מהסל מופיע <span class="ui">"ביטול"</span>, שמחזיר את הפריט אם לוחצים עליו מיד.</li>
+      <li><strong>"חדש"</strong>: סרט קטן בפינה מסמן אפשרויות חדשות במערכת.</li>
+      <li><strong>"היועץ המלווה שלך"</strong>: אם בית המרקחת הצמיד לכם יועץ, יופיע כפתור קטן וצף בכל עמוד. לחיצה עליו מציגה את שם היועץ, הטלפון, האימייל ו<span class="ui">"שעות קבלה מומלצות"</span>.</li>
+      <li><strong>תחתית העמוד</strong> (במחשב): פרטי הקשר של בית המרקחת, ותקנון, מדיניות פרטיות והצהרת נגישות.</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-4-6">
+    <h3>4.6 סרטוני הדרכה</h3>
+    <p>כשיש סרטונים, מופיע בדף הבית החלק <span class="ui">"סרטוני הדרכה"</span>, <span class="ui">"למד כיצד להשתמש במערכת בצעדים פשוטים"</span>. כל סרטון מוצג ככרטיס עם נושא, כותרת ותיאור קצר. לחיצה על כרטיס פותחת את הסרטון בחלון, והחיצים בצדי הרצועה מעבירים בין הסרטונים.</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-5">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 5 ===================== -->
+<section id="ch-5" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 5 · מטופלים</h2>
+    <p class="lead">כל פורמולה וכל מוצר מדף מוזמנים עבור מטופל. כך מוסיפים מטופלים, מעדכנים אותם ומסמנים מטופל שנוטל תרופות.</p>
+  </div>
+
+  <section class="sub" id="ch-5-1">
+    <h3>5.1 איפה נמצאים המטופלים</h3>
+    <p>אין למטופלים עמוד נפרד. בוחרים ומוסיפים אותם בשני מקומות:</p>
+    <ul>
+      <li>בשלב הראשון של הכנת פורמולה, <span class="ui">"בחירת מטופל"</span> (פרק 6).</li>
+      <li>בחלון <span class="ui">"עבור מי המוצר?"</span>, כשמוסיפים מוצר מדף לסל (פרק 8).</li>
+    </ul>
+    <p>בשני המקומות מחפשים מטופל לפי שם או טלפון. לפני שמקלידים, מוצגים <span class="ui">"מטופלים עם הזמנות אחרונות"</span>.</p>
+  </section>
+
+  <section class="sub" id="ch-5-2">
+    <h3>5.2 הוספת מטופל חדש</h3>
+    <ol class="steps">
+      <li>בהכנת פורמולה לחצו <span class="ui">"מטופל חדש"</span>; בחלון של מוצר מדף לחצו <span class="ui">"צור מטופל חדש"</span>.</li>
+      <li>מלאו את הפרטים:
+        <ul>
+          <li><span class="ui">"שם פרטי"</span> ו<span class="ui">"שם משפחה"</span> (חובה);</li>
+          <li><span class="ui">"טלפון"</span>: מספר בן 9 או 10 ספרות;</li>
+          <li><span class="ui">"תאריך לידה"</span>, או סמנו <span class="ui">"גיל משוער"</span> והקלידו גיל;</li>
+          <li><span class="ui">"מין"</span>: <span class="ui">"זכר"</span> או <span class="ui">"נקבה"</span>;</li>
+          <li><span class="ui">"נוטל/ת תרופות"</span>: כן או לא (סעיף 5.4).</li>
+        </ul>
+      </li>
+      <li>לחצו <span class="ui">"שמור מטופל והמשך"</span>.</li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>אם המטופל ישלם בעצמו, קישור התשלום יישלח <strong>לטלפון שבכרטיס שלו, בוואטסאפ</strong>. בלי מספר טלפון אין לאן לשלוח את הקישור. הקפידו להקליד מספר נייד נכון.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-5-3">
+    <h3>5.3 עריכת פרטי מטופל</h3>
+    <ol class="steps">
+      <li>בשלב <span class="ui">"בחירת מטופל"</span> של הכנת פורמולה, חפשו את המטופל.</li>
+      <li>לחצו על סמל העיפרון בכרטיס שלו, <span class="ui">"עריכת פרטי מטופל"</span>.</li>
+      <li>עדכנו את מה שצריך ולחצו <span class="ui">"שמור שינויים"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/038-patient-edit.png" alt="חלון עריכת פרטי מטופל עם שם, טלפון, תאריך לידה, מין ונוטל/ת תרופות">
+          <figcaption><b>איור 5.1</b> · חלון עריכת פרטי מטופל</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-5-4">
+    <h3>5.4 מטופל שנוטל תרופות: הצהרת בטיחות</h3>
+    <p>כשמסמנים שהמטופל נוטל תרופות, המערכת מבקשת מכם הצהרת בטיחות, ובודקת אינטראקציות בין הצמחים לתרופות שלו.</p>
+    <ol class="steps">
+      <li>תחת <span class="ui">"נוטל/ת תרופות"</span> בחרו <span class="ui">"כן"</span>. תופיע התיבה <span class="ui">"הצהרת בטיחות — שילוב צמחי מרפא ותרופות"</span>.</li>
+      <li>קראו את ההצהרה וסמנו <span class="ui">"קראתי ואני מאשר/ת את הצהרת הבטיחות"</span>.</li>
+      <li>בשדה <span class="ui">"פרט את התרופות הנוטלות"</span> חפשו כל תרופה ובחרו אותה מהרשימה.</li>
+      <li>שמרו את המטופל.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/039-patient-edit-safety-declaration.png" alt="כרטיס מטופל עם נוטל/ת תרופות כן, תיבת הצהרת הבטיחות, תיבת הסימון וחיפוש התרופות">
+          <figcaption><b>איור 5.2</b> · הצהרת הבטיחות וחיפוש התרופות</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>מעכשיו, ליד שם המטופל יופיע הסימון <span class="ui">"נוטל/ת תרופות"</span>, וצמח שעלול להגיב עם אחת התרופות שלו יסומן בזמן הכנת הפורמולה (סעיף 6.6).</p>
+    <figure>
+      <img loading="lazy" src="img/shots/040-lab-step1-medication-flag.png" alt="בחירת מטופל בהכנת פורמולה, עם הסימון נוטל/ת תרופות ליד שם המטופלת">
+      <figcaption><b>איור 5.3</b> · הסימון "נוטל/ת תרופות" בבחירת המטופל</figcaption>
+    </figure>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>פורמולה למטופל שנוטל תרופות לא תוזמן בלי הצהרת בטיחות שלכם עבור אותו מטופל. אם עדכנתם את רשימת התרופות, ההצהרה תתבקש שוב.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-5-5">
+    <h3>5.5 הריון והנקה</h3>
+    <p>השאלות <span class="ui">"בהריון"</span> ו<span class="ui">"האם מניקה?"</span> מופיעות בכרטיס המטופל רק לאישה בת 18 עד 48, לפי תאריך הלידה או הגיל המשוער. כשהגיל לא ידוע, השאלות לא מופיעות. בזמן הכנת הפורמולה, צמחים עם מגבלת שימוש בהריון, בהנקה או מתחת לגיל שנתיים מסומנים בסמלים (סעיף 6.6).</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-6">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 6 ===================== -->
+<section id="ch-6" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 6 · הכנת פורמולה</h2>
+    <p class="lead">לב המערכת: מרכיבים פורמולה אישית למטופל, מאשרים אותה ומעבירים לסל. אפשר גם לשמור פורמולה לשימוש מאוחר יותר, בלי להזמין.</p>
+  </div>
+
+  <section class="sub" id="ch-6-1">
+    <h3>6.1 שלושת השלבים</h3>
+    <p>פותחים את <span class="ui">"הכנת פורמולה"</span> בתפריט הראשי (בטלפון: הכפתור <span class="ui">"רקיחה"</span>). בראש המסך מופיעים שלושה שלבים:</p>
+    <ol>
+      <li><span class="ui">"בחירת מטופל"</span>: עבור מי הפורמולה.</li>
+      <li><span class="ui">"רקיחת פורמולה"</span>: סוג, נפח, רכיבים והנחיות.</li>
+      <li><span class="ui">"אישור"</span>: בדיקה אחרונה, אישור הכנה רוקחית והעברה לסל. בפורמולה בלי מטופל השלב הזה נקרא <span class="ui">"שמירה"</span>.</li>
+    </ol>
+    <p>הכפתורים <span class="ui">"חזור"</span> ו<span class="ui">"הבא"</span> עוברים בין השלבים. בתחתית המסך שורת <span class="ui">"סיכום"</span> מראה כל הזמן את המטופל, הסוג, מספר הרכיבים והנפח.</p>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>אם בחשבון שלכם פתוחים רק חלק מסוגי ההכנה, תראו רק אותם. לשאלות על סוגי ההכנה הפתוחים לכם פנו לבית המרקחת.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-6-2">
+    <h3>6.2 שלב 1 · בחירת מטופל</h3>
+    <ol class="steps">
+      <li>בשדה <span class="ui">"חפש מטופל לפי שם או טלפון…"</span> הקלידו שם או מספר טלפון.
+        <figure>
+          <img loading="lazy" src="img/shots/034-lab-step1-empty.png" alt="שלב בחירת מטופל: שדה חיפוש, הפורמולה עבור לא נבחר מטופל, ואפשרויות מטופל חדש וללא מטופל">
+          <figcaption><b>איור 6.1</b> · שלב 1: בחירת מטופל</figcaption>
+        </figure>
+      </li>
+      <li>לחצו על המטופל ברשימת התוצאות. השם, הטלפון והגיל שלו יופיעו בחלונית <span class="ui">"הפורמולה עבור"</span>.</li>
+      <li>לחצו <span class="ui">"המשך לרקיחת פורמולה"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/036-lab-step1-selected-hl.png" alt="מטופלת נבחרה, והכפתור המשך לרקיחת פורמולה מסומן">
+          <figcaption><b>איור 6.2</b> · אחרי בחירת המטופל ממשיכים לרקיחה</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>אפשרויות נוספות באותה חלונית:</p>
+    <ul>
+      <li><span class="ui">"מטופל חדש"</span>: פותח את טופס המטופל החדש (סעיף 5.2).</li>
+      <li><span class="ui">"ללא מטופל"</span>: שמירת פורמולה בלי להזמין (סעיף 6.11).</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-6-3">
+    <h3>6.3 שלב 2 · סוג הפורמולה והנפח</h3>
+    <p>שלב הרקיחה בנוי מארבעה חלקים, מלמעלה למטה: סוג ונפח, שמות, רכיבים והנחיות.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/044-lab-step2-full.png" alt="שלב רקיחת פורמולה: סגנון הטיפול, סוג הפורמולה והכמות, ושמות הפורמולה">
+      <figcaption><b>איור 6.3</b> · ראש שלב 2: סוג הפורמולה, הכמות והשמות</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>ב<span class="ui">"בחירת סגנון טיפול:"</span> בחרו <span class="ui">"מערבי"</span> או <span class="ui">"סיני"</span>. המערכת מתחילה מהסגנון שרשום בפרופיל שלכם.</li>
+      <li>תחת <span class="ui">"סוג פורמולה"</span> לחצו על כרטיס הסוג, למשל טינקטורה, קפסולות או קרם. לחיצה על סמל ⓘ שבכרטיס מציגה הסבר על הסוג.</li>
+      <li>בחרו נפח מהגדלים שמוצעים. אם הסוג מאפשר נפח אחר, לחצו <span class="ui">"אחר"</span>, הקלידו את הכמות ולחצו <span class="ui">"אישור"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/045-lab-step2-type-volume.png" alt="בחירת סגנון טיפול, כרטיסי סוג הפורמולה ובחירת הנפח">
+          <figcaption><b>איור 6.4</b> · סגנון, סוג ונפח</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <ul>
+      <li>בחלק מהסוגים (למשל אבקה) בוחרים <span class="ui">"כמות לאריזה"</span> ו<span class="ui">"מספר אריזות"</span> במקום נפח.</li>
+      <li>בחלק מהסוגים אפשר לחלק את הכמות לכמה אריזות זהות: <span class="ui">"האם תרצה לחלק לאריזות נפרדות?"</span>. המחיר של אריזה נוספת מופיע על המסך.</li>
+      <li>אם הכמות שהקלדתם לא מתאימה, תופיע הודעה כמו <span class="ui">"כמות מינימלית היא …"</span> או <span class="ui">"הערך חייב להיות בכפולות של …"</span>.</li>
+    </ul>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>החלפת סוג אחרי שכבר בחרתם רכיבים <strong>מוחקת את הרכיבים</strong>. המערכת תשאל קודם, בחלון <span class="ui">"החלפת סוג פורמולה"</span>, ורק אחרי לחיצה על <span class="ui">"החלף ומחק רכיבים"</span> הסוג יוחלף.</p>
+    </aside>
+    <figure>
+      <img loading="lazy" src="img/shots/042-lab-step2-missing-volume.png" alt="סוג קרם נבחר בלי נפח: המחירים ריקים, ומתחת לבחירת הנפח מופיעה ההודעה נא לבחור כמות פורמולה">
+      <figcaption><b>איור 6.5</b> · כל עוד לא נבחר נפח, המחירים לא מוצגים</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>סוגי ההכנה, הנפחים והכמויות המינימליות נקבעים על ידי בית המרקחת. המסך תמיד מציג את מה שעדכני כרגע.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-6-4">
+    <h3>6.4 שם הפורמולה והשם למדבקה</h3>
+    <ul>
+      <li><span class="ui">"שם פורמולה פנימית - לא להצגת המטופל"</span>: שם לשימושכם בלבד, למשל "פורמולת שינה". הוא חובה רק אם שומרים את הפורמולה ב<span class="ui">"הפורמולות שלי"</span>, והמטופל לא רואה אותו לעולם.</li>
+      <li><span class="ui">"האם לכתוב שם פורמולה על המדבקה?"</span>: סמנו אם תרצו שם על המדבקה, והקלידו אותו בשדה <span class="ui">"שם הפורמולה למדבקה"</span> (עד 25 תווים).</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/046-lab-step2-names.png" alt="שדות השם הפנימי, תיבת הסימון לשם על המדבקה, שדה השם למדבקה והאזהרה">
+      <figcaption><b>איור 6.6</b> · השם הפנימי והשם למדבקה</figcaption>
+    </figure>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>השם למדבקה מודפס על המדבקה <strong>ועל גבי החשבונית</strong>. אין לכתוב בו כל התוויה רפואית. שמות כמו "לסרטן" או "לסכרת" לא יתקבלו.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-6-5">
+    <h3>6.5 הוספת רכיבים</h3>
+    <ol class="steps">
+      <li>בשדה <span class="ui">"חיפוש רכיב להוספה..."</span> הקלידו שם של צמח או רכיב, בעברית, בלטינית או בפין־יין. החיפוש נפתח רק אחרי שבחרתם סוג פורמולה.
+        <figure>
+          <img loading="lazy" src="img/shots/043-lab-step2-ingredient-search.png" alt="חיפוש רכיב ושורת התוצאה שלו מתחת לשדה החיפוש">
+          <figcaption><b>איור 6.7</b> · חיפוש רכיב</figcaption>
+        </figure>
+      </li>
+      <li>לחצו על הרכיב ברשימה. הוא ייכנס לטבלת הרכיבים. רכיב שכבר נמצא בפורמולה מסומן <span class="ui">"כבר נבחר"</span>.</li>
+      <li>בעמודה <span class="ui">"אחוז/יחס/כמות"</span> קבעו לכל רכיב את מספר החלקים שלו, בלחצני הפלוס והמינוס או בהקלדה. המערכת מחשבת את החלק של כל רכיב מהנפח הכולל.</li>
+      <li>להסרת רכיב לחצו על ✕ בסוף השורה.
+        <figure>
+          <img loading="lazy" src="img/shots/047-lab-step2-ingredients.png" alt="טבלת הרכיבים עם שם רכיב, מק״ט, חלקים ומחיר, וסכום בתחתית">
+          <figcaption><b>איור 6.8</b> · טבלת הרכיבים</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <ul>
+      <li>בחלק מהסוגים יש שורת בסיס קבועה, עם סמל מנעול. אותה אי אפשר לשנות.</li>
+      <li>לפני שבחרתם נפח, עמודת המחיר תציג <span class="ui">"יש לבחור נפח תחילה"</span>.</li>
+      <li>אם טענתם פורמולה שחלק מהרכיבים שלה אזלו מהמלאי, הם יוסרו, ותופיע הודעה עם השמות שלהם.</li>
+      <li>הסכום לתשלום, אחרי ההנחות שלכם, יוצג בסל (פרק 9).</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-6-6">
+    <h3>6.6 אינטראקציה עם תרופות ומגבלות שימוש</h3>
+    <h4>אינטראקציה עם תרופה</h4>
+    <p>כשהמטופל נוטל תרופות (סעיף 5.4), צמח שעלול להגיב עם אחת מהן מסומן <span class="ui">"אינטראקציה אפשרית עם תרופה"</span>. צמח כזה מסומן גם בסמל של כדור תרופה. מתחת לטבלה מופיעה התיבה <span class="ui">"אינטראקציה אפשרית — המשך באחריות המטפל"</span>, עם שם הצמח ושם התרופה.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/054-lab-step2-interaction.png" alt="טבלת רכיבים עם צמח מסומן, ומתחתיה תיבת אינטראקציה אפשרית — המשך באחריות המטפל עם שם הצמח והתרופה">
+      <figcaption><b>איור 6.9</b> · התראה על אינטראקציה אפשרית</figcaption>
+    </figure>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>ההתראה נועדה לעצור ולבדוק. ההחלטה אם להמשיך היא שלכם, וההמשך הוא באחריותכם המקצועית.</p>
+    </aside>
+    <h4>מגבלות שימוש</h4>
+    <p>ליד רכיב עם מגבלת שימוש מופיעים סמלים: אישה בהריון, הנקה, ומוצץ (מתחת לגיל שנתיים). סמל אדום עם ✕ פירושו "אסור", וסמל כתום עם סימן אזהרה פירושו "לא מומלץ". העבירו את העכבר על הסמל (או הקישו עליו בטלפון) כדי לראות את ההסבר, למשל <span class="ui">"לא בהריון"</span> או <span class="ui">"לא מומלץ בהנקה"</span>.</p>
+  </section>
+
+  <section class="sub" id="ch-6-7">
+    <h3>6.7 פורמולה מוכנה כנקודת התחלה</h3>
+    <p>במקום להתחיל מאפס, לחצו <span class="ui">"בחר פורמולה מוכנה"</span> שליד שדה החיפוש. נפתח חלון עם שלוש לשוניות:</p>
+    <ul>
+      <li><span class="ui">"הפורמולות שלי"</span>: פורמולות ששמרתם. נטענות במלואן, ואפשר לשנות בהן הכול.</li>
+      <li><span class="ui">"פורמולות מערכת"</span>: פורמולות שהכין צוות טריפוליום. אפשר לסמן כמה מהן, והן יאוחדו לפורמולה אחת, במשקל שווה.</li>
+      <li><span class="ui">"פורמולה סינית מוכנה"</span>: נכנסת לטבלה כשורה אחת שהיחסים בה נעולים. אפשר להוסיף לצידה צמחים נוספים.</li>
+    </ul>
+    <ol class="steps">
+      <li>בחרו לשונית וסמנו את הפורמולה. בצד יופיע ההרכב שלה.</li>
+      <li>לחצו <span class="ui">"טען את הפורמולה"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/052-ready-picker-system-selected.png" alt="חלון טען מפורמולות המערכת, בלשונית פורמולות מערכת, פורמולה מסומנת וההרכב שלה מוצג">
+          <figcaption><b>איור 6.10</b> · טעינת פורמולת מערכת</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>אם בפורמולה שטוענים יש רכיב שכבר נמצא בטבלה, המערכת תשאל אם <span class="ui">"להוסיף את היחסים לרכיב הקיים"</span> או <span class="ui">"לא להוסיף אותם שוב"</span>.</p>
+  </section>
+
+  <section class="sub" id="ch-6-8">
+    <h3>6.8 הנחיות לבית המרקחת ולמטופל</h3>
+    <p>החלק הזה מופיע רק בפורמולה עם מטופל.</p>
+    <ul>
+      <li><span class="ui">"הוראות לבית המרקחת"</span>: הערות פנימיות לרוקחים, עד 500 תווים. המטופל לא רואה אותן.</li>
+      <li><span class="ui">"הנחיות למטופל (מוצג במדבקה)"</span>, שיודפסו על המדבקה:
+        <ul>
+          <li><span class="ui">"מינון יומי"</span>: <span class="ui">"כמות"</span>, <span class="ui">"יחידת מינון"</span> ו<span class="ui">"פעמים ביום"</span>;</li>
+          <li><span class="ui">"זמן לקיחה"</span>: <span class="ui">"לפני ארוחה"</span>, <span class="ui">"עם הארוחה"</span>, <span class="ui">"אחרי הארוחה"</span>, <span class="ui">"על בטן ריקה"</span> או <span class="ui">"אחר"</span>;</li>
+          <li><span class="ui">"הנחיות נוספות עבור המטופל/ת"</span>.</li>
+        </ul>
+      </li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/048-lab-step2-directions.png" alt="הוראות לבית המרקחת והנחיות למטופל: כמות, יחידת מינון, פעמים ביום, זמן לקיחה והנחיות נוספות">
+      <figcaption><b>איור 6.11</b> · הנחיות לבית המרקחת ולמטופל</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-6-9">
+    <h3>6.9 להמשיך, לשמור או להעביר להמתנה</h3>
+    <p>בתחתית שלב הרקיחה ארבעה כפתורים:</p>
+    <ul>
+      <li><span class="ui">"חזור"</span>: חזרה לבחירת המטופל.</li>
+      <li><strong>סמל השמירה</strong>, <span class="ui">"שמירת הפורמולה לרשימה שלי"</span>: שומר את הפורמולה ב<span class="ui">"הפורמולות שלי"</span> (פרק 7). לשמירה צריך שם פנימי.</li>
+      <li><span class="ui">"העבר להזמנות בהמתנה"</span>: שומר את הפורמולה בצד, להזמנה מאוחרת יותר (פרק 11).</li>
+      <li><span class="ui">"המשך לאישור"</span>: מעבר לשלב 3.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/049-lab-step2-buttons-hl.png" alt="כפתורי תחתית שלב הרקיחה: המשך לאישור וסמל השמירה מסומנים">
+      <figcaption><b>איור 6.12</b> · הכפתורים בתחתית שלב הרקיחה</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>כפתור אפור לא זמין עדיין. מתחתיו כתוב מה חסר, למשל <span class="ui">"נא לבחור כמות פורמולה"</span> או <span class="ui">"נא להוסיף לפחות רכיב אחד לפורמולה"</span>. לחצו <span class="ui">"קחו אותי לשם"</span> כדי לקפוץ ישר לשדה שצריך להשלים.</p>
+    </aside>
+    <p>אחרי שמירה לרשימה, המערכת מעבירה אתכם ל<span class="ui">"הפורמולות שלי"</span>, והכרטיס החדש מודגש ומסומן <span class="ui">"נשמרה כעת"</span>.</p>
+  </section>
+
+  <section class="sub" id="ch-6-10">
+    <h3>6.10 שלב 3 · אישור והוספה לסל</h3>
+    <ol class="steps">
+      <li>במסך <span class="ui">"סיכום הפורמולה"</span> בדקו את הפרטים: השם למדבקה, הסוג, המטופל, הנפח, הרכיבים והכמויות, וההנחיות.
+        <figure>
+          <img loading="lazy" src="img/shots/055-lab-step3-confirm.png" alt="מסך סיכום הפורמולה עם פרטי הפורמולה, טבלת הרכיבים ותיבת אני מאשר/ת הכנה רוקחית">
+          <figcaption><b>איור 6.13</b> · סיכום הפורמולה לפני האישור</figcaption>
+        </figure>
+      </li>
+      <li>סמנו <span class="ui">"אני מאשר/ת הכנה רוקחית"</span>. ייפתח החלון <span class="ui">"אישור הכנה רוקחית"</span>. קראו אותו ולחצו <span class="ui">"אני מאשר/ת"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/056-lab-step3-rx-declaration.png" alt="חלון אישור הכנה רוקחית עם נוסח ההצהרה והכפתור אני מאשר/ת">
+          <figcaption><b>איור 6.14</b> · חלון "אישור הכנה רוקחית"</figcaption>
+        </figure>
+      </li>
+      <li>לחצו <span class="ui">"הוסף לסל הקניות"</span>, והפורמולה תעבור לסל. לחלופין, <span class="ui">"שמור כהזמנה ממתינה"</span> ישמור אותה בהזמנות בהמתנה.
+        <figure>
+          <img loading="lazy" src="img/shots/057-lab-step3-confirm-ticked-hl.png" alt="תיבת אני מאשר/ת הכנה רוקחית מסומנת, והכפתור הוסף לסל הקניות מסומן">
+          <figcaption><b>איור 6.15</b> · אחרי האישור מוסיפים לסל</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>באישור ההכנה הרוקחית אתם מאשרים, בין השאר:</p>
+    <ul>
+      <li>שההכנה אישית, אינה ניתנת להעברה מאדם לאדם, ולכן <strong>אינה ניתנת להחזרה</strong>;</li>
+      <li>שהפרטים על המטופל נכונים ומלאים, ושאתם אחראים להם;</li>
+      <li>שתיידעו את המטופל שעליו לחתום על ייפוי כוח לשליח ועל ויתור על ייעוץ רוקחי;</li>
+      <li>שקראתם את תנאי האתר ואתם מסכימים להם.</li>
+    </ul>
+    <p>כשהמטופל נוטל תרופות, הצהרת הבטיחות מוצגת שוב במסך האישור, לקריאה.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/058-lab-step3-safety-declaration.png" alt="מסך האישור למטופלת שנוטלת תרופות, עם הצהרת הבטיחות מוצגת לקריאה">
+      <figcaption><b>איור 6.16</b> · מסך האישור למטופל שנוטל תרופות</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>מי משלם ואיך ישלם נקבע בסל, לא כאן. אפשר להוסיף כמה פורמולות ומוצרים לסל ולהזמין את כולם יחד.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-6-11">
+    <h3>6.11 שמירת פורמולה בלי מטופל</h3>
+    <p>רוצים לבנות פורמולה ולשמור אותה לפעם הבאה, בלי להזמין? בשלב 1 בחרו <span class="ui">"ללא מטופל"</span> (<span class="ui">"שמירה בטיוטות בלבד"</span>). הפורמולה תישמר ב<span class="ui">"הפורמולות שלי"</span> בלבד: לא תיווצר הזמנה ולא יישלח קישור תשלום. אפשר לקשר אותה למטופל ולהזמין בכל עת.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/037-lab-step1-no-patient.png" alt="האפשרות ללא מטופל נבחרה, עם ההסבר שמירה בלבד — ללא יצירת הזמנה">
+      <figcaption><b>איור 6.17</b> · "ללא מטופל": שמירה בלבד</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>בחרו <span class="ui">"ללא מטופל"</span> ולחצו <span class="ui">"המשך לרקיחת פורמולה"</span>.</li>
+      <li>הרכיבו את הפורמולה כרגיל, והקפידו למלא <span class="ui">"שם פורמולה פנימית - לא להצגת המטופל"</span>. בלי שם אי אפשר לשמור.</li>
+      <li>עברו לשלב <span class="ui">"שמירה"</span> ולחצו <span class="ui">"שמירת פורמולה"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/059-lab-step3-save-only.png" alt="מסך שמירת פורמולה בלי מטופל, עם טבלת הרכיבים והכפתורים שמירת פורמולה וחזור לרקיחת הפורמולה">
+          <figcaption><b>איור 6.18</b> · שלב השמירה בפורמולה בלי מטופל</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-6-12">
+    <h3>6.12 פורמולה שנשארה באמצע</h3>
+    <p>יצאתם מהכנת הפורמולה לפני שסיימתם? הפורמולה לא הולכת לאיבוד. המערכת שומרת אותה, ונקודה קטנה ליד <span class="ui">"הכנת פורמולה"</span> בתפריט מזכירה שיש פורמולה בהכנה.</p>
+    <figure class="strip">
+      <img loading="lazy" src="img/shots/061-nav-draft-dot-tooltip.png" alt="נקודה ליד הכנת פורמולה בתפריט, עם ההסבר שמרנו עבורך את הפורמולה">
+      <figcaption><b>איור 6.19</b> · הנקודה בתפריט: יש פורמולה בהכנה</figcaption>
+    </figure>
+    <p>בכניסה הבאה להכנת פורמולה ייפתח החלון <span class="ui">"יש לך פורמולה בהכנה"</span>. בחרו <span class="ui">"המשך מאיפה שעצרתי"</span>, או <span class="ui">"התחל מחדש"</span> כדי לוותר עליה.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/062-lab-resume-draft.png" alt="חלון יש לך פורמולה בהכנה עם הכפתורים התחל מחדש והמשך מאיפה שעצרתי">
+      <figcaption><b>איור 6.20</b> · חזרה לפורמולה שבהכנה</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>כדי לתקן פורמולה שכבר בסל, לחצו <span class="ui">"עריכה"</span> בשורה שלה בסל. הפורמולה תיפתח בשלב הרקיחה, ו<span class="ui">"המשך לאישור"</span> יעדכן את השורה ויחזיר אתכם לסל.</p>
+    </aside>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-7">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 7 ===================== -->
+<section id="ch-7" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 7 · הפורמולות שלי</h2>
+    <p class="lead">ספרייה אישית של פורמולות שמורות, ולצידה פורמולות מוכנות של צוות טריפוליום. כל פורמולה נטענת להזמנה בלחיצה אחת.</p>
+  </div>
+
+  <section class="sub" id="ch-7-1">
+    <h3>7.1 הרשימה שלכם</h3>
+    <p>פתחו את <span class="ui">"הפורמולות שלי"</span> בתפריט הראשי. בראש העמוד, <span class="ui">"רשימת הפורמולות שלי"</span>, יש שדה חיפוש לפי שם פורמולה או רכיב. כל פורמולה שמורה מוצגת ככרטיס, ובו:</p>
+    <ul>
+      <li>הסוג ומספר הרכיבים;</li>
+      <li>השם הפנימי ו<span class="ui">"שם למדבקה:"</span>;</li>
+      <li>סמל ⓘ (הרכב הפורמולה), שמציג את הרכיבים, החלקים והיחס של כל אחד;</li>
+      <li>הכפתורים <span class="ui">"טען להזמנה שלי"</span>, עריכה (עיפרון) ומחיקה (פח).</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/064-my-formulas.png" alt="עמוד רשימת הפורמולות שלי עם שתי פורמולות שמורות ומתחתן פורמולות מערכת">
+      <figcaption><b>איור 7.1</b> · הפורמולות שלי ופורמולות המערכת</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="img/shots/065-my-formulas-recipe.png" alt="חלון הרכב הפורמולה עם רכיבים, חלקים ויחס">
+      <figcaption><b>איור 7.2</b> · חלון "הרכב הפורמולה"</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-7-2">
+    <h3>7.2 טעינת פורמולה להזמנה</h3>
+    <ol class="steps">
+      <li>בכרטיס הפורמולה לחצו <span class="ui">"טען להזמנה שלי"</span>. הכנת הפורמולה נפתחת עם הפורמולה טעונה.</li>
+      <li>אם הפורמולה שמורה עם מטופל שעדיין ברשימה שלכם, תגיעו ישר לשלב הרקיחה. אחרת, בחרו קודם מטופל.</li>
+      <li>עדכנו מה שצריך, והמשיכו לאישור ולסל כרגיל (סעיף 6.10).</li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-7-3">
+    <h3>7.3 עריכה ומחיקה</h3>
+    <ul>
+      <li><strong>עריכה</strong>: לחצו על העיפרון. הפורמולה תיפתח בשלב הרקיחה, והכפתור <span class="ui">"שמור שינויים"</span> יעדכן את אותה פורמולה ברשימה.</li>
+      <li><strong>מחיקה</strong>: לחצו על הפח. המערכת תשאל <span class="ui">"למחוק?"</span>; לחצו <span class="ui">"מחק"</span> לאישור, או <span class="ui">"ביטול"</span>.</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-7-4">
+    <h3>7.4 פורמולות מערכת</h3>
+    <p>מתחת לפורמולות שלכם מופיע החלק <span class="ui">"פורמולות מערכת"</span>: פורמולות מוכנות שהכין צוות טריפוליום. יש לו שדה חיפוש משלו. כל פורמולת מערכת נטענת ב<span class="ui">"טען להזמנה שלי"</span>, ואפשר לשנות בה הכול לפני ההזמנה.</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-8">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 8 ===================== -->
+<section id="ch-8" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 8 · מוצרי מדף</h2>
+    <p class="lead">פורמולות מוכנות, תמיסות ותערובות. מחפשים, בוחרים מטופל ומוסיפים לסל.</p>
+  </div>
+
+  <section class="sub" id="ch-8-1">
+    <h3>8.1 הקטלוג: חיפוש וסינון</h3>
+    <p>פתחו את <span class="ui">"מוצרי מדף"</span> בתפריט הראשי (בטלפון: <span class="ui">"מוצרים"</span>). בראש הקטלוג:</p>
+    <ul>
+      <li>שדה החיפוש <span class="ui">"חיפוש מוצר, צמח או רכיב…"</span>;</li>
+      <li>הכפתור <span class="ui">"הכל"</span>, ולידו קטגוריות סינון. כל קטגוריה נפתחת לרשימת תגיות;</li>
+      <li><span class="ui">"עוד סינונים"</span>: סינון לפי <span class="ui">"צורת מוצר"</span>, למשל תמיסה, כמוסות או משחה;</li>
+      <li><span class="ui">"נקה הכל"</span>, שמבטל את כל הסינונים.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/028-catalog.png" alt="קטלוג מוצרי המדף עם שדה חיפוש, קטגוריות סינון וכרטיסי מוצר">
+      <figcaption><b>איור 8.1</b> · קטלוג מוצרי המדף</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="img/shots/030-catalog-tag-filter.png" alt="קטגוריית סינון פתוחה עם רשימת תגיות">
+      <figcaption><b>איור 8.2</b> · סינון לפי תגית</figcaption>
+    </figure>
+    <p>בכל כרטיס מוצר: התמונה, השם, <span class="ui">"מק״ט"</span>, המחיר, והתווית <span class="ui">"הנחת מדף"</span> עם אחוז ההנחה העדכני שלכם. מוצר שאזל מסומן <span class="ui">"חסר במלאי"</span>, ואי אפשר להוסיף אותו.</p>
+  </section>
+
+  <section class="sub" id="ch-8-2">
+    <h3>8.2 דף המוצר</h3>
+    <p>לחיצה על כרטיס המוצר פותחת את דף המוצר: תיאור, רכיבים, המחיר אחרי הנחת המדף שלכם, והכפתור <span class="ui">"הוסף לסל"</span>. אם יש למוצר מגבלות, למשל <span class="ui">"לא בהריון"</span>, הן מופיעות בתיבה <span class="ui">"מגבלות שימוש"</span>.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/031-product-page.png" alt="דף מוצר עם תמונה, תיאור, רכיבים, מחיר אחרי הנחה, הכפתור הוסף לסל ומוצרים נוספים">
+      <figcaption><b>איור 8.3</b> · דף מוצר</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-8-3">
+    <h3>8.3 הוספה לסל ובחירת מטופל</h3>
+    <ol class="steps">
+      <li>לחצו <span class="ui">"הוסף"</span> בכרטיס המוצר, או <span class="ui">"הוסף לסל"</span> בדף המוצר. ייפתח החלון <span class="ui">"עבור מי המוצר?"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/032-patient-picker.png" alt="חלון עבור מי המוצר עם שדה חיפוש מטופל והכפתור צור מטופל חדש">
+          <figcaption><b>איור 8.4</b> · החלון "עבור מי המוצר?"</figcaption>
+        </figure>
+      </li>
+      <li>בשדה <span class="ui">"חפש מטופל…"</span> הקלידו שם, ולחצו על המטופל ברשימה. מטופל חדש מוסיפים ב<span class="ui">"צור מטופל חדש"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/033-patient-picker-search.png" alt="חלון עבור מי המוצר עם תוצאת חיפוש של מטופל">
+          <figcaption><b>איור 8.5</b> · בחירת המטופל מתוצאות החיפוש</figcaption>
+        </figure>
+      </li>
+      <li>תופיע ההודעה <span class="ui">"המוצר נוסף לסל"</span>, וכרטיס המוצר יראה כמה יחידות ממנו כבר בסל.</li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>כל מוצר מדף מוזמן עבור מטופל מסוים, ואי אפשר להוסיף אותו לסל בלי לבחור מטופל.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-8-4">
+    <h3>8.4 מבצע המדף</h3>
+    <p>על מוצרי מדף פועל מבצע כמות: על כל מספר מסוים של יחידות מדף בהזמנה, יחידה נוספת ניתנת ללא חיוב.</p>
+    <ul>
+      <li>כל יחידות המדף בהזמנה נספרות יחד, גם כשהן עבור מטופלים שונים. פורמולות לא נספרות.</li>
+      <li>היחידות שניתנות ללא חיוב הן הזולות ביותר.</li>
+      <li>תנאי המבצע מופיעים בסיכום ההזמנה, בשורה שמתחילה במילה <span class="ui">"מבצע"</span>, ושורת הסל שבה יש יחידה חינם מסומנת <span class="ui">"מוצר ללא חיוב"</span>.</li>
+    </ul>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-9">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 9 ===================== -->
+<section id="ch-9" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 9 · הסל והתשלום</h2>
+    <p class="lead">בסל מחליטים מה מזמינים, מי משלם, איך המשלוח יגיע ואם לממש נקודות. אחר כך לוחצים על כפתור ההזמנה.</p>
+  </div>
+
+  <section class="sub" id="ch-9-1">
+    <h3>9.1 הסל ושורות ההזמנה</h3>
+    <p>פתחו את הסל בסמל העגלה שבסרגל העליון (בטלפון: <span class="ui">"סל"</span>), או בקישור <span class="ui">"צפה בסל"</span> שבהודעה הקופצת. כל פריט מופיע בשורה משלו, עם שם המטופל ותווית <span class="ui">"פורמולה בהכנה אישית"</span> או <span class="ui">"מוצר מדף"</span>.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/067-cart.png" alt="סל הקניות עם שלוש שורות: פורמולה ושני מוצרי מדף, ובצד פרטי תשלום, משלוח וסיכום הזמנה">
+      <figcaption><b>איור 9.1</b> · סל הקניות</figcaption>
+    </figure>
+    <p>בכל שורה:</p>
+    <ul>
+      <li><strong>תיבת סימון</strong>: רק שורות מסומנות נכנסות להזמנה. <span class="ui">"בחר הכל"</span> מסמן את כולן.</li>
+      <li><span class="ui">"כמות יחידות"</span>: כמה עותקים להזמין.</li>
+      <li><strong>המחיר</strong>: מחיר ליחידה כפול הכמות. המחיר לפני ההנחה מופיע מחוק, וסמל המידע <span class="ui">"סיבות המחיר המוזל"</span> מסביר מה ירד.</li>
+      <li><span class="ui">"עריכה"</span> (בפורמולה), <span class="ui">"הסר"</span> ו<span class="ui">"העבר להזמנות בהמתנה"</span>.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/082-cart-partial-selection.png" alt="סל שבו רק שורה אחת מתוך שלוש מסומנת להזמנה">
+      <figcaption><b>איור 9.2</b> · רק השורה המסומנת תוזמן; השאר יחכו בסל</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>בפורמולה, הזמנה של כמה עותקים באותה שורה יכולה להוזיל את המחיר. רכיבים שהגיעו למדרגת הנחה מסומנים <span class="ui">"הנחת כמות"</span>, והחיסכון מופיע מתחת למחיר. שתי שורות נפרדות של אותה פורמולה לא נספרות יחד.</p>
+    </aside>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>אם מוצר הפסיק להימכר, או שצמח בפורמולה כבר לא נמכר, תופיע על השורה הודעה. הסירו את המוצר, או ערכו את הפורמולה, לפני ההזמנה.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-9-2">
+    <h3>9.2 שלוש בחירות לפני ההזמנה</h3>
+    <p>בסל שום דבר לא נבחר מראש. כדי להזמין צריך לבחור:</p>
+    <ol>
+      <li><strong>מי משלם</strong>, בכרטיס <span class="ui">"פרטי תשלום"</span>;</li>
+      <li><strong>ההטבה</strong>, אם המטופל משלם: נקודות לכם או הנחה למטופל;</li>
+      <li><strong>אופן המשלוח</strong>, בכרטיס <span class="ui">"משלוח"</span>.</li>
+    </ol>
+    <p>עד שכל הבחירות נעשו, <span class="ui">"סיכום הזמנה"</span> מציג רק את מחיר המחירון, ומתחת לכפתור מופיעה הרשימה <span class="ui">"כדי להמשיך לתשלום:"</span> עם מה שעוד חסר.</p>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/068-cart-checkout-start.png" alt="עמודת התשלום בסל לפני בחירה: מבצע התשלום ריק, אופן המשלוח ריק, ורשימת מה שחסר">
+      <figcaption><b>איור 9.3</b> · לפני הבחירות: הסכום עוד לא מוצג</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-9-3">
+    <h3>9.3 מי משלם</h3>
+    <p>בשדה <span class="ui">"מבצע התשלום:"</span> בחרו אחת משתי האפשרויות.</p>
+    <h4>"אני": אתם משלמים</h4>
+    <ul>
+      <li>ההנחות שלכם, הנחת מטפל על פורמולות והנחת מדף על מוצרי מדף, יורדות אוטומטית. האחוזים העדכניים שלכם כתובים בתיבה שמופיעה מתחת לבחירה.</li>
+      <li>אם יש לכם נקודות, תופיע גם התיבה <span class="ui">"מימוש נקודות זכות"</span> (סעיף 9.7).</li>
+    </ul>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/069-cart-payer-me.png" alt="פרטי תשלום כשנבחר אני: תיבת ההנחות של המטפל ותיבת מימוש נקודות זכות">
+      <figcaption><b>איור 9.4</b> · "אני": ההנחות שלכם ומימוש נקודות</figcaption>
+    </figure>
+    <h4>"המטופל/ת": המטופל משלם</h4>
+    <ul>
+      <li>אם בסל יש פריטים של כמה מטופלים, בחרו ב<span class="ui">"איזה מטופל/ת משלם/ת?"</span>.</li>
+      <li>בחרו את ההטבה (סעיף 9.4).</li>
+      <li>אחרי אישור ההזמנה יישלח למטופל קישור לתשלום בוואטסאפ, למספר שמופיע תחת <span class="ui">"יישלח לטלפון:"</span>.</li>
+    </ul>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/070-cart-payer-patient.png" alt="פרטי תשלום כשנבחר המטופל/ת: בחירת המטופל המשלם, בחירת ההטבה והודעה על קישור לתשלום בוואטסאפ">
+      <figcaption><b>איור 9.5</b> · "המטופל/ת": המטופל יקבל קישור לתשלום</figcaption>
+    </figure>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>אם בכרטיס המטופל אין טלפון, הסל יגיד שאין לאן לשלוח את הקישור. הוסיפו טלפון בכרטיס המטופל (סעיף 5.3) לפני ההזמנה.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-9-4">
+    <h3>9.4 ההטבה כשהמטופל משלם</h3>
+    <p>כשהמטופל משלם, תחת <span class="ui">"לצבור נקודות או לתת הנחה למטופל/ת?"</span> בוחרים אחת משתי ההטבות:</p>
+    <ul>
+      <li><span class="ui">"צבירת נקודות זכות"</span>: המטופל משלם את מחיר המחירון, ואתם צוברים נקודות. הסל מראה כמה נקודות תצברו ובאיזה אחוז.</li>
+      <li><span class="ui">"הנחה למטופל/ת"</span>: המטופל מקבל הנחה, ואתם לא צוברים נקודות. הסל מראה את סכום ההנחה ואת האחוז.</li>
+    </ul>
+    <figure class="pair">
+      <img loading="lazy" src="img/shots/071-cart-benefit-points.png" alt="ההטבה צבירת נקודות זכות נבחרה, עם מספר הנקודות שיצטברו">
+      <img loading="lazy" src="img/shots/072-cart-benefit-discount.png" alt="ההטבה הנחה למטופל/ת נבחרה, עם סכום ההנחה">
+      <figcaption><b>איור 9.6</b> · צבירת נקודות, או הנחה למטופל</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>נקודות שצברתם נכנסות לארנק רק אחרי שהמטופל משלם (פרק 13).</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-9-5">
+    <h3>9.5 אופן המשלוח</h3>
+    <p>בכרטיס <span class="ui">"משלוח"</span>, בשדה <span class="ui">"אופן המשלוח:"</span>, יש שלוש אפשרויות.</p>
+    <h4>"אליי": משלוח אליכם</h4>
+    <ol class="steps">
+      <li>בחרו כתובת מהכתובות השמורות שלכם. אין כתובת שמורה? לחצו <span class="ui">"הוסף כתובת"</span>.</li>
+      <li>לשינוי הכתובת לחצו <span class="ui">"עריכה"</span>, או נהלו את הכתובות ב<span class="ui">"עריכת פרטים אישיים"</span> (סעיף 14.2).</li>
+      <li>סמנו <span class="ui">"אני מאשר/ת קבלת תכשירים באמצעות שליח"</span> וחתמו על ייפוי הכוח לשליח (סעיף 9.6). זו חובה במשלוח אליכם.
+        <figure class="col">
+          <img loading="lazy" src="img/shots/073-cart-delivery-to-me.png" alt="משלוח אליי: הכתובת השמורה, הכפתור עריכה ותיבת אני מאשר/ת קבלת תכשירים באמצעות שליח">
+          <figcaption><b>איור 9.7</b> · "אליי": הכתובת ותיבת האישור לשליח</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <h4>"אל המטופל/ת": משלוח ישר למטופל</h4>
+    <ul>
+      <li><strong>אין צורך להקליד כתובת.</strong> המטופל ימלא בעצמו את כתובת המשלוח ויחתום על ייפוי הכוח לשליח, בקישור שיקבל (פרק 10).</li>
+      <li>כשהמטופל משלם, החבילה נשלחת אליו, ואי אפשר לבחור מטופל אחר. לשינוי, עדכנו את בחירת המשלם בכרטיס <span class="ui">"פרטי תשלום"</span>.</li>
+      <li>כשאתם משלמים ובסל יש כמה מטופלים, בחרו ב<span class="ui">"לאיזה מטופל/ת לשלוח את כל הסל?"</span>. כל הסל יישלח לכתובת אחת.</li>
+    </ul>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/077-cart-delivery-to-patient.png" alt="משלוח אל המטופל/ת: נמען המשלוח נעול למטופלת המשלמת, והסבר שהמטופלת תמלא את הכתובת בעצמה">
+      <figcaption><b>איור 9.8</b> · "אל המטופל/ת": המטופל ממלא את הכתובת בעצמו</figcaption>
+    </figure>
+    <h4>"איסוף עצמי": איסוף מבית המרקחת</h4>
+    <p>איסוף מהדלפק של בית המרקחת, ב<span class="ui">"נוף 25, ערד"</span>, בין השעות <span dir="ltr">09:00</span> ל־<span dir="ltr">14:00</span>. איסוף עצמי הוא <strong>ללא עלות</strong>.</p>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/078-cart-delivery-pickup.png" alt="איסוף עצמי: כתובת בית המרקחת, שעות הפתיחה ומספר הטלפון">
+      <figcaption><b>איור 9.9</b> · "איסוף עצמי"</figcaption>
+    </figure>
+    <p>בשדה <span class="ui">"הערות למשלוח:"</span> (או <span class="ui">"הערות לאיסוף:"</span>) אפשר לכתוב הערה, עד 300 תווים.</p>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>דמי המשלוח נקבעים על ידי בית המרקחת, לפי סכום ההזמנה ולפי מי שמשלם. הסכום המדויק מופיע בסיכום ההזמנה, בשורה <span class="ui">"משלוח"</span>, מיד אחרי שבוחרים את אופן המשלוח.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-9-6">
+    <h3>9.6 ייפוי כוח לשליח</h3>
+    <p>כל הזמנה שנשלחת עם שליח צריכה ייפוי כוח חתום לקבלת תכשירים מבית מרקחת. במשלוח אליכם, אתם חותמים בסל. במשלוח למטופל, המטופל חותם בקישור שלו. באיסוף עצמי אין צורך.</p>
+    <ol class="steps">
+      <li>סמנו <span class="ui">"אני מאשר/ת קבלת תכשירים באמצעות שליח"</span>. ייפתח הטופס <span class="ui">"טופס יפוי כח לקבלת תכשירים מבית מרקחת על ידי שליח"</span>, ממולא בשם, במספר תעודת הזהות ובכתובת שבחרתם.</li>
+      <li>בדקו את הפרטים. אפשר לשנות אותם, והשינוי חל רק על הטופס הזה.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/074-cart-courier-poa-form.png" alt="טופס ייפוי כוח לשליח ממולא בשם, מספר זהות וכתובת, עם משטח חתימה ריק">
+          <figcaption><b>איור 9.10</b> · טופס ייפוי הכוח, לפני החתימה</figcaption>
+        </figure>
+      </li>
+      <li>חתמו במשטח <span class="ui">"חתימה:"</span> בעכבר או באצבע. כדי לחתום מחדש לחצו <span class="ui">"ניקוי חתימה"</span>.</li>
+      <li>לחצו <span class="ui">"אני מאשר/ת חתימה על טופס זה"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/075-cart-courier-poa-signed.png" alt="טופס ייפוי הכוח עם חתימה והכפתור אני מאשר/ת חתימה על טופס זה">
+          <figcaption><b>איור 9.11</b> · הטופס חתום</figcaption>
+        </figure>
+      </li>
+      <li>בכרטיס המשלוח יופיע <span class="ui">"טופס ייפוי הכוח נחתם"</span> עם השם שלכם. <span class="ui">"צפייה"</span> מציג את הטופס כפי שנחתם.
+        <figure class="col">
+          <img loading="lazy" src="img/shots/076-cart-delivery-to-me-signed.png" alt="כרטיס המשלוח אחרי החתימה: טופס ייפוי הכוח נחתם, עם הקישור צפייה">
+          <figcaption><b>איור 9.12</b> · אחרי החתימה</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-9-7">
+    <h3>9.7 מימוש נקודות זכות</h3>
+    <p>כשאתם משלמים ויש לכם יתרת נקודות, תופיע התיבה <span class="ui">"מימוש נקודות זכות"</span>, <strong>מסומנת מראש</strong>. היא מראה את היתרה הזמינה ואת המספר המרבי של נקודות שאפשר לממש בהזמנה הזאת. נקודה אחת שווה <span dir="ltr">₪1</span>.</p>
+    <ul>
+      <li>המערכת מממשת אוטומטית כמה שאפשר, עד גובה מחיר המוצרים.</li>
+      <li><strong>המשלוח לא משולם בנקודות.</strong></li>
+      <li>רוצים לשמור את הנקודות לפעם אחרת? בטלו את הסימון.</li>
+    </ul>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/084-cart-points-payment.png" alt="פרטי תשלום כשנבחר אני, עם התיבה מימוש נקודות זכות מסומנת והיתרה הזמינה">
+      <figcaption><b>איור 9.13</b> · תיבת מימוש הנקודות</figcaption>
+    </figure>
+    <p>כשהנקודות מכסות את כל הסכום (למשל באיסוף עצמי), הסיכום יראה <span class="ui">"נותר לתשלום"</span> של <span dir="ltr">₪0.00</span>, והכפתור יהיה <span class="ui">"אישור הזמנה"</span>. ההזמנה משולמת מיד, בלי כרטיס אשראי.</p>
+    <figure class="col">
+      <img loading="lazy" src="img/shots/085-cart-points-summary.png" alt="סיכום הזמנה שבו מימוש הנקודות מכסה את כל הסכום, נותר לתשלום ₪0.00 והכפתור אישור הזמנה">
+      <figcaption><b>איור 9.14</b> · הזמנה שהנקודות מכסות במלואה</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-9-8">
+    <h3>9.8 סיכום ההזמנה וכפתור ההזמנה</h3>
+    <p>אחרי הבחירות, הכרטיס <span class="ui">"סיכום הזמנה"</span> מפרט:</p>
+    <ul>
+      <li><span class="ui">"מחיר מחירון"</span>;</li>
+      <li>כל הנחה בשורה משלה, עם האחוז שלה;</li>
+      <li><span class="ui">"מחיר אחרי הנחה"</span> ו<span class="ui">"משלוח"</span> (או <span class="ui">"איסוף עצמי"</span>, <span class="ui">"ללא עלות"</span>);</li>
+      <li><span class="ui">"מימוש נקודות זכות"</span>, אם מימשתם;</li>
+      <li><span class="ui">"סה״כ לתשלום"</span> (או <span class="ui">"נותר לתשלום"</span>), ומתחתיו <span class="ui">"מתוכו מע״מ"</span>. כל המחירים כוללים מע״מ.</li>
+    </ul>
+    <p>שם הכפתור משתנה לפי מה שבחרתם:</p>
+    <ul>
+      <li><span class="ui">"שלח לתשלום למטופל/ת"</span>: כשהמטופל משלם;</li>
+      <li><span class="ui">"המשך לתשלום"</span>: כשאתם משלמים;</li>
+      <li><span class="ui">"אישור הזמנה"</span>: כשאין מה לשלם, למשל כשהנקודות מכסות הכול.</li>
+    </ul>
+    <figure class="pair">
+      <img loading="lazy" src="img/shots/079-cart-summary-missing.png" alt="סיכום הזמנה עם הכפתור אפור ומתחתיו הרשימה כדי להמשיך לתשלום: חתמו על ייפוי הכוח לשליח">
+      <img loading="lazy" src="img/shots/080-cart-summary-ready-hl.png" alt="סיכום הזמנה מלא והכפתור שלח לתשלום למטופל/ת זמין ומסומן">
+      <figcaption><b>איור 9.15</b> · חסר עוד צעד; הכול מוכן להזמנה</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>הכפתור אפור? קראו את הרשימה <span class="ui">"כדי להמשיך לתשלום:"</span> שמתחתיו. היא אומרת בדיוק מה חסר ואיפה, למשל: <span class="ui">"בחרו את אופן המשלוח — תחת ׳משלוח׳"</span>.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-9-9">
+    <h3>9.9 מה קורה אחרי הלחיצה</h3>
+    <h4>כשהמטופל משלם</h4>
+    <p>ההזמנה נוצרת בסטטוס <span class="ui">"ממתין לתשלום"</span>, הקישור לתשלום נשלח לוואטסאפ של המטופל, ודף ההזמנה נפתח. בדף כתוב לאיזה טלפון נשלח הקישור. ברגע שהמטופל משלם, ההזמנה מתקדמת אוטומטית.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/087-order-after-checkout.png" alt="דף הזמנה אחרי שליחה לתשלום למטופל: סטטוס ממתין לתשלום והודעה שקישור התשלום נשלח לוואטסאפ">
+      <figcaption><b>איור 9.16</b> · דף ההזמנה אחרי שליחת הקישור למטופל</figcaption>
+    </figure>
+    <h4>כשאתם משלמים בכרטיס אשראי</h4>
+    <ol class="steps">
+      <li>אחרי <span class="ui">"המשך לתשלום"</span> תועברו לדף תשלום מאובטח בכרטיס אשראי. בזמן המעבר אל תסגרו ואל תרעננו את הדף.</li>
+      <li>מלאו את פרטי הכרטיס. אפשר לחלק את התשלום עד 3 תשלומים.</li>
+      <li>בסיום תחזרו לדף ההזמנה. כשהתשלום מאושר יופיע <span class="ui">"תודה, התשלום התקבל"</span>.</li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <ul>
+        <li>אם הדף כותב <span class="ui">"ממתינים לאישור סופי של התשלום"</span>, <strong>אל תשלמו שוב</strong>. הדף יתעדכן מעצמו.</li>
+        <li>אם דף התשלום נסגר או בוטל, ההזמנה נשארת <span class="ui">"ממתין לתשלום"</span>, ובדף ההזמנה יופיע הכפתור <span class="ui">"המשך לתשלום"</span>.</li>
+      </ul>
+    </aside>
+    <h4>כשהנקודות מכסות הכול</h4>
+    <p>ההזמנה משולמת מיד, ודף ההזמנה נפתח בסטטוס <span class="ui">"שולם"</span>.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/088-order-paid-by-points.png" alt="דף הזמנה ששולמה בנקודות, באיסוף עצמי, עם סכום לתשלום ₪0.00">
+      <figcaption><b>איור 9.17</b> · הזמנה ששולמה בנקודות</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-9-10">
+    <h3>9.10 תשלום בהקפה</h3>
+    <p>הסעיף הזה רלוונטי רק למטפלים שבית המרקחת אישר להם תנאי תשלום בהקפה.</p>
+    <ol class="steps">
+      <li>כשאתם משלמים ויש סכום לתשלום, ייפתח החלון <span class="ui">"איך תרצו לשלם?"</span>.</li>
+      <li>בחרו <span class="ui">"תשלום עכשיו"</span> לתשלום בכרטיס אשראי כרגיל, או <span class="ui">"תשלום מאוחר יותר"</span>: ההזמנה תירשם בהקפה ותעבור לרקיחה, והחיוב יבוצע בהמשך.</li>
+      <li>אם בחרתם מאוחר יותר, יופיע החלון <span class="ui">"אישור הזמנה בהקפה"</span> עם פרטי ההזמנה. לחצו <span class="ui">"אישור הזמנה"</span>.</li>
+    </ol>
+    <p>ההזמנה תקבל את הסטטוס <span class="ui">"בהקפה"</span> ותמשיך להכנה כמו הזמנה ששולמה.</p>
+    <h4>תשלום ההקפה</h4>
+    <p>כשיש פריטים פתוחים בהקפה, בראש <span class="ui">"ההזמנות שלי"</span> מופיע החלק <span class="ui">"תשלום הקפה"</span>:</p>
+    <ol class="steps">
+      <li>ברשימות <span class="ui">"הזמנות בהקפה"</span> ו<span class="ui">"חשבוניות פתוחות"</span> סמנו מה לשלם (או <span class="ui">"בחר הכל"</span>).</li>
+      <li>בדקו את <span class="ui">"סה״כ לתשלום"</span> ולחצו <span class="ui">"לתשלום באשראי"</span>.</li>
+      <li>שלמו בדף התשלום המאובטח.</li>
+    </ol>
+    <p>שורה שכבר נמצאת בקישור תשלום פתוח מסומנת <span class="ui">"בלינק פתוח"</span>. בית המרקחת יכול גם לשלוח לכם קישור לתשלום ההקפה.</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-10">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 10 ===================== -->
+<section id="ch-10" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 10 · מה המטופל רואה</h2>
+    <p class="lead">כשהמטופל משלם, או כשההזמנה נשלחת אליו, הוא מקבל קישור בוואטסאפ. כך זה נראה אצלו, כדי שתוכלו להסביר לו מראש.</p>
+  </div>
+
+  <section class="sub" id="ch-10-1">
+    <h3>10.1 הקישור בוואטסאפ</h3>
+    <p>אחרי שאישרתם הזמנה שהמטופל משלם, הוא מקבל הודעת וואטסאפ עם קישור לדף ההזמנה שלו. המטופל לא צריך חשבון ולא צריך להתחבר: הקישור פותח ישר את ההזמנה.</p>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>ספרו למטופל מראש שהודעה מטריפוליום תגיע אליו בוואטסאפ. כל מי שמחזיק בקישור יכול לשלם בו, כך שהמטופל יכול גם להעביר אותו לבן משפחה שישלם עבורו.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-10-2">
+    <h3>10.2 כתובת למשלוח וייפוי כוח</h3>
+    <p>כשההזמנה נשלחת למטופל, הדף מבקש ממנו קודם למלא את הכתובת ולחתום על ייפוי הכוח לשליח, ורק אז עובר לתשלום:</p>
+    <ol class="steps">
+      <li>המטופל ממלא תחת <span class="ui">"כתובת למשלוח"</span> את <span class="ui">"עיר"</span>, <span class="ui">"רחוב"</span>, <span class="ui">"מספר"</span>, ואם צריך גם <span class="ui">"דירה"</span>, <span class="ui">"קומה"</span>, <span class="ui">"כניסה"</span> ו<span class="ui">"הערות למשלוח"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/099-patient-address-form.png" alt="דף ההזמנה של המטופל עם טופס כתובת למשלוח ותיבת אני מאשר/ת קבלת תכשירים באמצעות שליח">
+          <figcaption><b>איור 10.1</b> · המטופל ממלא כתובת למשלוח</figcaption>
+        </figure>
+      </li>
+      <li>המטופל מסמן <span class="ui">"אני מאשר/ת קבלת תכשירים באמצעות שליח"</span> וחותם על ייפוי הכוח, בדיוק כמו שתואר בסעיף 9.6.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/100-patient-courier-poa.png" alt="טופס ייפוי הכוח לשליח בדף של המטופל">
+          <figcaption><b>איור 10.2</b> · ייפוי הכוח בדף של המטופל</figcaption>
+        </figure>
+      </li>
+      <li>המטופל לוחץ <span class="ui">"שמירה והמשך לתשלום"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/101-patient-address-filled.png" alt="טופס הכתובת ממולא, ייפוי הכוח חתום, והכפתור שמירה והמשך לתשלום">
+          <figcaption><b>איור 10.3</b> · הכתובת מולאה וייפוי הכוח נחתם</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-10-3">
+    <h3>10.3 דף התשלום, במחשב ובטלפון</h3>
+    <p>המטופל רואה את הפריטים ואת <span class="ui">"סיכום תשלום"</span>: המחיר, המשלוח, הסכום לתשלום והמע״מ שבתוכו. הנקודות שלכם לא מוצגות למטופל. בלחיצה על <span class="ui">"עבור לתשלום מאובטח"</span> הוא עובר לדף תשלום בכרטיס אשראי, ויכול לחלק את התשלום עד 3 תשלומים.</p>
+    <figure class="md">
+      <img loading="lazy" src="img/shots/102-patient-pay.png" alt="דף התשלום של המטופל במחשב: פריט, סיכום תשלום והכפתור עבור לתשלום מאובטח">
+      <figcaption><b>איור 10.4</b> · דף התשלום של המטופל, במחשב</figcaption>
+    </figure>
+    <figure class="phone">
+      <img loading="lazy" src="img/shots/103-patient-pay-mobile.png" alt="דף התשלום של המטופל בטלפון">
+      <figcaption><b>איור 10.5</b> · אותו דף, בטלפון</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-10-4">
+    <h3>10.4 אחרי התשלום</h3>
+    <p>אחרי התשלום הדף מציג <span class="ui">"ההזמנה שולמה"</span> ו<span class="ui">"תשלום התקבל בהצלחה — תודה!"</span>, עם ציר הזמן של ההזמנה. כשההזמנה נשלחת, הדף מציג גם את חברת השליחויות ואת מספר המעקב. המטופל מקבל אישור תשלום בוואטסאפ, וההזמנה ממשיכה להכנה.</p>
+    <figure class="pair">
+      <img loading="lazy" src="img/shots/104-patient-paid.png" alt="דף ההזמנה של המטופל אחרי התשלום, במחשב, עם ציר הזמן ופרטי המשלוח">
+      <img loading="lazy" src="img/shots/105-patient-paid-mobile.png" alt="דף ההזמנה של המטופל אחרי התשלום, בטלפון">
+      <figcaption><b>איור 10.6</b> · מה המטופל רואה אחרי התשלום, במחשב ובטלפון</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-10-5">
+    <h3>10.5 כשאתם משלמים והמשלוח למטופל</h3>
+    <p>שילמתם בעצמכם ובחרתם <span class="ui">"אל המטופל/ת"</span>? אחרי התשלום המטופל מקבל בוואטסאפ קישור לאישור פרטי המשלוח. בקישור הזה הוא רק ממלא כתובת וחותם על ייפוי הכוח, בלי לשלם, ולוחץ <span class="ui">"שליחת הפרטים"</span>.</p>
+  </section>
+
+  <section class="sub" id="ch-10-6">
+    <h3>10.6 כשתוקף הקישור פג</h3>
+    <p>קישור התשלום פתוח לזמן מוגבל שקבע בית המרקחת. בתקופה הזאת המטופל עשוי לקבל תזכורות בוואטסאפ (פרק 15). אחרי שהזמן עבר, הדף יציג <span class="ui">"תוקף הקישור לתשלום פג"</span>, ואי אפשר יהיה לשלם בו. כדי להמשיך צריך לבצע הזמנה חדשה, והמטופל יקבל קישור חדש.</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-11">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 11 ===================== -->
+<section id="ch-11" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 11 · הזמנות בהמתנה</h2>
+    <p class="lead">מקום לשמור בו פורמולות ומוצרים שעוד לא הגיע הזמן להזמין, בלי שיפריעו בסל.</p>
+  </div>
+
+  <section class="sub" id="ch-11-1">
+    <h3>11.1 מה זה הזמנות בהמתנה</h3>
+    <p><span class="ui">"הזמנות בהמתנה"</span> הן שורות שהעברתם הצידה, מהסל או מהכנת הפורמולה. שורה בהמתנה <strong>אינה הזמנה</strong>: שום דבר לא מוזמן, לא מחויב ולא נשמר במלאי. כשמחזירים שורה לסל, המחיר שלה מחושב מחדש לפי המחירים של אותו יום.</p>
+    <p>פותחים את העמוד בסמל הדף עם השעון בסרגל העליון, ובטלפון מתפריט הצד.</p>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>אל תתבלבלו בין <span class="ui">"הזמנות בהמתנה"</span> לבין <span class="ui">"ממתינות לתשלום"</span> ב<span class="ui">"ההזמנות שלי"</span>. האחרונות הן הזמנות אמיתיות שכבר נוצרו ועוד לא שולמו.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-11-2">
+    <h3>11.2 איך מעבירים להמתנה</h3>
+    <ul>
+      <li>מהסל: <span class="ui">"העבר להזמנות בהמתנה"</span> בשורה. תופיע ההודעה <span class="ui">"הועבר להזמנות בהמתנה"</span>.</li>
+      <li>משלב הרקיחה: <span class="ui">"העבר להזמנות בהמתנה"</span>.</li>
+      <li>משלב האישור: <span class="ui">"שמור כהזמנה ממתינה"</span>.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/083-cart-moved-to-pending.png" alt="הסל אחרי העברת שורה להמתנה, עם ההודעה הועבר להזמנות בהמתנה">
+      <figcaption><b>איור 11.1</b> · שורה הועברה מהסל להמתנה</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-11-3">
+    <h3>11.3 מה עושים עם שורה בהמתנה</h3>
+    <figure>
+      <img loading="lazy" src="img/shots/086-pending.png" alt="עמוד הזמנות בהמתנה עם פורמולה ומוצר מדף, ולכל אחד כפתורי פעולה">
+      <figcaption><b>איור 11.2</b> · עמוד הזמנות בהמתנה</figcaption>
+    </figure>
+    <ul>
+      <li><span class="ui">"העבר לסל הקניות"</span> (פורמולה) או <span class="ui">"העבר לסל"</span> (מוצר מדף): השורה חוזרת לסל. פורמולה שעוד לא קיבלה אישור הכנה רוקחית תבקש אותו קודם.</li>
+      <li><span class="ui">"החזר למעבדה"</span>: פותח את הפורמולה בהכנת פורמולה, להשלמה או לשינוי.</li>
+      <li><span class="ui">"צפה"</span> (מוצר מדף): פותח את דף המוצר.</li>
+      <li><span class="ui">"הסר"</span>: מוחק את השורה.</li>
+    </ul>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>אם יש לכם פורמולה אחרת בהכנה, <span class="ui">"החזר למעבדה"</span> יחליף אותה. המערכת תשאל קודם, בחלון <span class="ui">"פורמולה אחרת בהכנה"</span>, ותמשיך רק אחרי <span class="ui">"פתח בכל זאת"</span>.</p>
+    </aside>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-12">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 12 ===================== -->
+<section id="ch-12" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 12 · ההזמנות שלי</h2>
+    <p class="lead">כל ההזמנות שלכם במקום אחד: איפה כל הזמנה עומדת, מה שולם, איפה המשלוח, ואיך מבטלים כשצריך.</p>
+  </div>
+
+  <section class="sub" id="ch-12-1">
+    <h3>12.1 רשימת ההזמנות</h3>
+    <p>פתחו את <span class="ui">"ההזמנות שלי"</span> בתפריט הראשי (בטלפון: <span class="ui">"הזמנות"</span>). בראש העמוד, <span class="ui">"כל ההזמנות"</span>, שלוש קוביות שהן גם מסננים: <span class="ui">"ממתינות לתשלום"</span>, <span class="ui">"בהכנה"</span> ו<span class="ui">"הושלמו"</span>.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/089-orders.png" alt="עמוד כל ההזמנות עם שלוש קוביות סטטוס, סינון וחיפוש וטבלת הזמנות">
+      <figcaption><b>איור 12.1</b> · כל ההזמנות</figcaption>
+    </figure>
+    <p>בחלק <span class="ui">"סינון וחיפוש"</span>:</p>
+    <ul>
+      <li><span class="ui">"חיפוש כללי"</span>: לפי מטופל, פורמולה או מספר הזמנה;</li>
+      <li><span class="ui">"סטטוס"</span>, <span class="ui">"תאריך"</span> ו<span class="ui">"טלפון לקוח"</span>;</li>
+      <li><span class="ui">"נקה הכל"</span> מבטל את הסינון.</li>
+    </ul>
+    <p>לחיצה על <span class="ui">"צפה"</span> בשורה פותחת את דף ההזמנה. ברשימה 25 הזמנות בכל עמוד.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/090-orders-filter-in-prep.png" alt="עמוד ההזמנות מסונן לפי הקובייה בהכנה, עם תוצאה אחת">
+      <figcaption><b>איור 12.2</b> · סינון לפי "בהכנה"</figcaption>
+    </figure>
+    <p>בטלפון ההזמנות מוצגות ככרטיסים, והמסננים הם כפתורים בשורה שגוללים הצידה. כדי לרענן את הרשימה, משכו אותה למטה.</p>
+    <figure class="phone">
+      <img loading="lazy" src="img/shots/112-mobile-orders.png" alt="רשימת ההזמנות בטלפון: כפתורי סטטוס וכרטיסי הזמנה">
+      <figcaption><b>איור 12.3</b> · ההזמנות בטלפון</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-12-2">
+    <h3>12.2 הסטטוסים</h3>
+    <dl class="msgs">
+      <dt>"ממתין לתשלום"</dt>
+      <dd>ההזמנה נוצרה ועוד לא שולמה: המטופל עוד לא שילם בקישור, או שהתשלום שלכם לא הושלם.</dd>
+      <dt>"בהקפה"</dt>
+      <dd>ההזמנה נרשמה בתשלום מאוחר יותר (סעיף 9.10). היא ממשיכה להכנה כמו הזמנה ששולמה.</dd>
+      <dt>"שולם"</dt>
+      <dd>ההזמנה שולמה, וממתינה שבית המרקחת יעביר אותה להכנה.</dd>
+      <dt>"בהכנה"</dt>
+      <dd>ההזמנה בהכנה במעבדה.</dd>
+      <dt>"ממתין לשליח"</dt>
+      <dd>ההזמנה שויכה לחברת שליחויות וקיבלה מספר מעקב, והיא ממתינה לשליח.</dd>
+      <dt>"נשלח"</dt>
+      <dd>ההזמנה נמסרה לשליח.</dd>
+      <dt>"הושלם"</dt>
+      <dd>ההזמנה הסתיימה. כך מסתיימת, למשל, הזמנה באיסוף עצמי.</dd>
+      <dt>"בוטל"</dt>
+      <dd>ההזמנה בוטלה.</dd>
+    </dl>
+  </section>
+
+  <section class="sub" id="ch-12-3">
+    <h3>12.3 דף ההזמנה</h3>
+    <p>בראש הדף מספר ההזמנה, למשל <span class="ui">"הזמנה <bdi>TF-334</bdi>"</span>, הסטטוס, התאריך והמטופל. מתחת מופיע ציר הזמן, ובו כל שלב והתאריך שבו הושלם:</p>
+    <ul>
+      <li>במשלוח: <span class="ui">"התקבלה"</span>, <span class="ui">"שולם"</span> (או <span class="ui">"בהקפה"</span>), <span class="ui">"בהכנה"</span>, <span class="ui">"ממתין לשליח"</span>, <span class="ui">"נשלח"</span>.</li>
+      <li>באיסוף עצמי: <span class="ui">"התקבלה"</span>, <span class="ui">"שולם"</span> (או <span class="ui">"בהקפה"</span>), <span class="ui">"בהכנה"</span>, <span class="ui">"הושלם"</span>.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/096-order-shipped.png" alt="דף הזמנה שנשלחה: ציר זמן מלא, פריט, מטופל, תשלום ומשלוח עם חברת שליחויות ומספר מעקב, תמחור ורוקח אחראי">
+      <figcaption><b>איור 12.4</b> · דף של הזמנה שנשלחה</figcaption>
+    </figure>
+    <p>מה עוד יש בדף:</p>
+    <ul>
+      <li><strong>הפריטים</strong>: לכל פריט שם, סוג, שם למדבקה, מטופל ומחיר. בפורמולה מופיעה גם טבלת הרכיבים, והכפתור <span class="ui">"שכפל פורמולה"</span> פותח עותק שלה בהכנת פורמולה, כפורמולה חדשה, במחירי היום.</li>
+      <li><span class="ui">"מטופל"</span>: שם המטופל והטלפון שלו.</li>
+      <li><span class="ui">"תשלום ומשלוח"</span>: מי משלם, סוג המשלוח, ובהמשך גם <span class="ui">"חברת שליחויות"</span>, <span class="ui">"מספר מעקב"</span> ו<span class="ui">"מספר חבילות"</span>.</li>
+      <li><span class="ui">"תמחור"</span>: פירוט המחיר, ההנחות, המשלוח, הנקודות ו<span class="ui">"סה״כ לתשלום"</span>.</li>
+      <li><span class="ui">"מסמכים חשבונאיים"</span>: החשבוניות והקבלות של ההזמנה, כל אחת עם <span class="ui">"צפייה"</span> ו<span class="ui">"הורדה"</span>.</li>
+      <li><span class="ui">"רוקח אחראי"</span>: שם הרוקח ומספר הרישיון.</li>
+      <li><span class="ui">"הורדת סיכום (<bdi>PDF</bdi>)"</span>: סיכום ההזמנה למסירה למטופל. אין בו מחירים ואין בו את ההערות שכתבתם לבית המרקחת.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/097-order-completed-pickup.png" alt="דף הזמנה באיסוף עצמי שהושלמה, עם ציר הזמן שמסתיים בהושלם">
+      <figcaption><b>איור 12.5</b> · הזמנה באיסוף עצמי שהושלמה</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>אחרי שההזמנה נוצרה אי אפשר לשנות בה פריטים. רוצים להזמין שוב את אותה פורמולה? לחצו <span class="ui">"שכפל פורמולה"</span> בדף ההזמנה הקודמת.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-12-4">
+    <h3>12.4 ביטול הזמנה</h3>
+    <p>אפשר לבטל הזמנה בעצמכם כל עוד הסטטוס שלה <span class="ui">"ממתין לתשלום"</span>, <span class="ui">"בהקפה"</span> או <span class="ui">"שולם"</span>, כלומר לפני שבית המרקחת העביר אותה להכנה. מהשלב <span class="ui">"בהכנה"</span> והלאה רק בית המרקחת יכול לבטל, ולכן צרו איתו קשר (פרק 19).</p>
+    <ol class="steps">
+      <li>בדף ההזמנה לחצו <span class="ui">"ביטול הזמנה"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/092-order-cancel-button-hl.png" alt="ראש דף ההזמנה, הכפתור ביטול הזמנה מסומן">
+          <figcaption><b>איור 12.6</b> · הכפתור "ביטול הזמנה"</figcaption>
+        </figure>
+      </li>
+      <li>בחלון שנפתח, בחרו <span class="ui">"סיבת הביטול"</span>:
+        <ul>
+          <li><span class="ui">"טעות בפרטי ההזמנה"</span></li>
+          <li><span class="ui">"בקשת ביטול ע״י המטופל"</span></li>
+          <li><span class="ui">"בוטל לאחר התייעצות עם הצוות"</span></li>
+          <li><span class="ui">"הטיפול השתנה או הופסק"</span></li>
+          <li><span class="ui">"נמצא מחיר זול יותר"</span></li>
+        </ul>
+      </li>
+      <li>אם תרצו, הוסיפו הסבר בשדה <span class="ui">"פירוט (לא חובה)"</span>.</li>
+      <li>לחצו <span class="ui">"בטל הזמנה"</span>. כדי לצאת בלי לבטל, לחצו <span class="ui">"חזרה"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/093-order-cancel-window.png" alt="חלון ביטול הזמנה עם חמש סיבות ביטול, שדה פירוט והכפתורים בטל הזמנה וחזרה">
+          <figcaption><b>איור 12.7</b> · חלון הביטול</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>אחרי הביטול הסטטוס יהיה <span class="ui">"בוטל"</span>, ובדף ההזמנה יופיעו סיבת הביטול והפירוט.</p>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <ul>
+        <li><strong>המטופל לא מקבל הודעה</strong> על ביטול שעשיתם. עדכנו אותו בעצמכם.</li>
+        <li>אם ההזמנה כבר שולמה בכרטיס אשראי, ההחזר <strong>אינו אוטומטי</strong>: בית המרקחת מבצע אותו ידנית.</li>
+        <li>נקודות שמימשתם בהזמנה חוזרות לארנק, ונקודות שצברתם בה יורדות (סעיף 13.4).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-13">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 13 ===================== -->
+<section id="ch-13" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 13 · נקודות זכות</h2>
+    <p class="lead">נקודות זכות הן הטבה למטפלים: צוברים אותן כשמטופלים משלמים, ומממשים אותן כשאתם משלמים. נקודה אחת שווה <span dir="ltr">₪1</span>.</p>
+  </div>
+
+  <section class="sub" id="ch-13-1">
+    <h3>13.1 איך צוברים</h3>
+    <ul>
+      <li>צוברים נקודות <strong>רק כשהמטופל משלם</strong> ובחרתם בהטבה <span class="ui">"צבירת נקודות זכות"</span> (סעיף 9.4). כשאתם משלמים בעצמכם, אין צבירה.</li>
+      <li>מספר הנקודות הוא אחוז הצבירה שלכם מסכום המוצרים בהזמנה, בלי המשלוח, מעוגל כלפי מטה לנקודה שלמה. אחוז הצבירה נקבע על ידי בית המרקחת, והסל מראה אותו לפני ההזמנה: <span class="ui">"תצברו … נקודות זכות בהזמנה זו"</span>.</li>
+      <li>הנקודות נכנסות לארנק <strong>רק אחרי שההזמנה שולמה</strong>. אז יופיע בדף ההזמנה <span class="ui">"צברת … נקודות זכות"</span>.</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-13-2">
+    <h3>13.2 איך מממשים</h3>
+    <ul>
+      <li>מממשים נקודות <strong>רק כשאתם משלמים</strong>, בתיבה <span class="ui">"מימוש נקודות זכות"</span> בסל (סעיף 9.7). המטופל לא יכול לממש נקודות.</li>
+      <li>התיבה מסומנת מראש. המערכת מממשת כמה שאפשר, עד גובה מחיר המוצרים.</li>
+      <li>המשלוח לא משולם בנקודות.</li>
+      <li>נקודות שמימשתם בהזמנה שעוד לא שולמה <strong>שמורות</strong> לה: אי אפשר להשתמש בהן שוב, והן יורדות מהיתרה כשההזמנה משולמת. אם ההזמנה מבוטלת לפני התשלום, הן משתחררות.</li>
+    </ul>
+  </section>
+
+  <section class="sub" id="ch-13-3">
+    <h3>13.3 תנועות הארנק</h3>
+    <p>פתחו את <span class="ui">"תנועות הארנק שלי"</span> בלחיצה על המטבע בסרגל העליון, על הקובייה <span class="ui">"הנקודות שלי"</span> בדף הבית, או על הנקודות בתפריט הצד בטלפון.</p>
+    <ul>
+      <li>בתיבה העליונה: <span class="ui">"יתרת נקודות זכות"</span> והנקודות הזמינות למימוש בהזמנה הבאה. אם יש נקודות ששמורות להזמנה שממתינה לתשלום, הן מצוינות בנפרד.</li>
+      <li>הכפתורים <span class="ui">"הכל"</span>, <span class="ui">"צבירה"</span> ו<span class="ui">"מימוש"</span> מסננים את הרשימה.</li>
+      <li>בטבלה: <span class="ui">"תאריך"</span>, <span class="ui">"תנועה"</span>, <span class="ui">"שינוי"</span> ו<span class="ui">"יתרה"</span>. תנועה של הזמנה מקושרת לדף ההזמנה.</li>
+      <li>סוגי התנועות: <span class="ui">"יתרת פתיחה"</span>, <span class="ui">"צבירה"</span>, <span class="ui">"מימוש"</span>, <span class="ui">"ביטול"</span> ו<span class="ui">"התאמה ידנית"</span>. ביטול והתאמה ידנית מציגים גם את הסיבה.</li>
+    </ul>
+    <figure>
+      <img loading="lazy" src="img/shots/098-wallet.png" alt="עמוד תנועות הארנק שלי: יתרת נקודות זכות, כפתורי סינון וטבלת תנועות">
+      <figcaption><b>איור 13.1</b> · תנועות הארנק שלי</figcaption>
+    </figure>
+  </section>
+
+  <section class="sub" id="ch-13-4">
+    <h3>13.4 נקודות וביטול הזמנה</h3>
+    <ul>
+      <li>כשהזמנה ששולמה מבוטלת, הנקודות שמומשו בה חוזרות לארנק, והנקודות שנצברו בה יורדות.</li>
+      <li>לכן היתרה יכולה לרדת מתחת לאפס, למשל אם כבר מימשתם נקודות שירדו אחר כך בגלל ביטול. כל עוד היתרה שלילית, אי אפשר לממש.</li>
+    </ul>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-14">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 14 ===================== -->
+<section id="ch-14" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 14 · פרטים אישיים וסיסמה</h2>
+    <p class="lead">עדכון השם, ההתמחות, פרטי המרפאה, כתובות המשלוח והסיסמה.</p>
+  </div>
+
+  <section class="sub" id="ch-14-1">
+    <h3>14.1 עריכת פרטים אישיים</h3>
+    <p>בתפריט המשתמש (או בתפריט הצד בטלפון) לחצו <span class="ui">"עריכת פרטים אישיים"</span>. בעמוד כמה חלקים:</p>
+    <ul>
+      <li><span class="ui">"פרטים אישיים"</span>: <span class="ui">"שם פרטי"</span> ו<span class="ui">"שם משפחה"</span>. השם מוצג במסמכי ההזמנה ובתקשורת עם המטופלים.</li>
+      <li><span class="ui">"התמחות"</span>: <span class="ui">"סוג טיפול"</span> ו<span class="ui">"תחומי התמחות"</span>.</li>
+      <li><span class="ui">"פרטי התקשרות"</span>: <span class="ui">"אימייל"</span> ו<span class="ui">"טלפון נייד"</span>. שני השדות נעולים, כי הם מזהים את החשבון.</li>
+      <li><span class="ui">"פרטים מקצועיים"</span>: <span class="ui">"שם המרפאה / העסק"</span>.</li>
+      <li><span class="ui">"כתובות למשלוח"</span> (סעיף 14.2) ו<span class="ui">"סיסמה ואבטחה"</span> (סעיף 14.3).</li>
+    </ul>
+    <p>בסיום לחצו <span class="ui">"שמור שינויים"</span>.</p>
+    <figure>
+      <img loading="lazy" src="img/shots/027-profile.png" alt="עמוד עריכת פרטים אישיים עם פרטים אישיים, התמחות, פרטי התקשרות, פרטים מקצועיים, כתובות למשלוח וסיסמה ואבטחה">
+      <figcaption><b>איור 14.1</b> · עריכת פרטים אישיים</figcaption>
+    </figure>
+    <aside class="note">
+      <span class="note-title">טיפ</span>
+      <p>צריכים לשנות אימייל או טלפון? פנו למשרד בית המרקחת (פרק 19).</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-14-2">
+    <h3>14.2 כתובות למשלוח</h3>
+    <p>אפשר לשמור כמה כתובות, למשל מרפאה ובית. הכתובת שמסומנת <span class="ui">"ברירת מחדל"</span> מוצעת בסל כשהמשלוח אליכם.</p>
+    <ol class="steps">
+      <li>לחצו <span class="ui">"הוסף כתובת"</span>.</li>
+      <li>מלאו <span class="ui">"תיאור הכתובת"</span> (למשל "מרפאה"), <span class="ui">"שם המקבל/ת"</span>, <span class="ui">"טלפון ליצירת קשר"</span>, ואת פרטי הכתובת: <span class="ui">"עיר"</span>, <span class="ui">"רחוב"</span>, <span class="ui">"מספר בית"</span>, ואם צריך גם <span class="ui">"דירה"</span>, <span class="ui">"קומה"</span> ו<span class="ui">"כניסה"</span>.</li>
+      <li>כדי שהכתובת תוצע ראשונה, לחצו <span class="ui">"קבע כברירת מחדל"</span>.</li>
+      <li>לחצו <span class="ui">"שמור שינויים"</span>.</li>
+    </ol>
+  </section>
+
+  <section class="sub" id="ch-14-3">
+    <h3>14.3 שינוי סיסמה</h3>
+    <ol class="steps">
+      <li>בחלק <span class="ui">"סיסמה ואבטחה"</span> לחצו <span class="ui">"לשינוי סיסמה"</span>. אם יש שינויים שלא שמרתם, המערכת תשאל קודם אם לעזוב את הדף.</li>
+      <li>בשדה <span class="ui">"סיסמה נוכחית"</span> הקלידו את הסיסמה הנוכחית.</li>
+      <li>בשדה <span class="ui">"סיסמה חדשה"</span> הקלידו סיסמה חדשה. רשימת הדרישות מתחת לשדה מסמנת כל דרישה שמתקיימת: <span class="ui">"8 תווים לפחות"</span>, <span class="ui">"אות אחת לפחות"</span> ו<span class="ui">"ספרה אחת לפחות"</span>.</li>
+      <li>הקלידו אותה שוב בשדה <span class="ui">"אימות סיסמה חדשה"</span>, ולחצו <span class="ui">"שמירת הסיסמה"</span>.
+        <figure class="md">
+          <img loading="lazy" src="img/shots/109-change-password.png" alt="מסך שינוי סיסמה עם סיסמה נוכחית, סיסמה חדשה ורשימת דרישות, ואימות סיסמה חדשה">
+          <figcaption><b>איור 14.2</b> · שינוי סיסמה</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>הסיסמה החדשה חייבת להיות שונה מהנוכחית, ואי אפשר לחזור לאחת מ־5 הסיסמאות האחרונות.</p>
+    </aside>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-15">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 15 ===================== -->
+<section id="ch-15" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 15 · הודעות שאתם והמטופלים מקבלים</h2>
+    <p class="lead">המערכת שולחת הודעות בוואטסאפ ובמייל. כך תדעו מראש מה יגיע, למי ומתי.</p>
+  </div>
+
+  <section class="sub" id="ch-15-1">
+    <h3>15.1 הודעות בוואטסאפ</h3>
+    <h4>למטופל</h4>
+    <dl class="msgs">
+      <dt>קישור לתשלום</dt>
+      <dd>כשאתם מאשרים הזמנה שהמטופל משלם.</dd>
+      <dt>תזכורות לתשלום</dt>
+      <dd>כשההזמנה עוד לא שולמה, המטופל עשוי לקבל תזכורת במהלך תקופת התשלום ותזכורת אחרונה לקראת סופה.</dd>
+      <dt>אישור תשלום</dt>
+      <dd>מיד אחרי שהתשלום התקבל.</dd>
+      <dt>אישור פרטי משלוח</dt>
+      <dd>כששילמתם בעצמכם וההזמנה נשלחת אל המטופל: קישור למילוי הכתובת ולחתימה על ייפוי הכוח, בלי תשלום (סעיף 10.5).</dd>
+      <dt>ההזמנה בוטלה</dt>
+      <dd>כשתקופת התשלום הסתיימה וההזמנה לא שולמה, והמערכת ביטלה אותה.</dd>
+    </dl>
+    <h4>אליכם</h4>
+    <dl class="msgs">
+      <dt>אישור תשלום</dt>
+      <dd>אחרי ששילמתם על הזמנה.</dd>
+      <dt>תזכורות לתשלום</dt>
+      <dd>כשאתם המשלמים ותשלום שלכם לא הושלם, אתם עשויים לקבל תזכורת.</dd>
+      <dt>המטופל עוד לא שילם</dt>
+      <dd>לקראת סוף תקופת התשלום, כשהמטופל עוד לא שילם. בהודעה מספר ההזמנה ושם המטופל, כדי שתוכלו להזכיר לו.</dd>
+      <dt>ההזמנה בוטלה</dt>
+      <dd>כשהזמנה שלא שילמתם בוטלה אוטומטית בסוף תקופת התשלום.</dd>
+    </dl>
+    <aside class="note">
+      <span class="note-title">טוב לדעת</span>
+      <ul>
+        <li>כל הודעה אוטומטית נשלחת פעם אחת להזמנה. בית המרקחת יכול לשלוח שוב תזכורת לתשלום או בקשה לפרטי משלוח.</li>
+        <li>תזכורות וביטולים אוטומטיים לא נשלחים בשבת.</li>
+        <li>כשאתם או בית המרקחת מבטלים הזמנה, לא נשלחת הודעה למטופל.</li>
+        <li>המערכת לא שולחת למטפלים ולמטופלים הודעות טקסט (<bdi>SMS</bdi>).</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-15-2">
+    <h3>15.2 מיילים אליכם</h3>
+    <dl class="msgs">
+      <dt>"בקשת ההרשמה שלך התקבלה — טריפוליום"</dt>
+      <dd>אחרי שליחת טופס הרשמה חדש.</dd>
+      <dt>"אושרת לטריפוליום — ברוך הבא!"</dt>
+      <dd>כשבית המרקחת אישר את החשבון. מצורף אליו המדריך הזה.</dd>
+      <dt>"עדכון בנוגע לבקשת הרישום שלך"</dt>
+      <dd>כשהבקשה לא אושרה, עם הסבר.</dd>
+      <dt>"ההרשמה למערכת החדשה של טריפוליום"</dt>
+      <dd>הקישור להרשמה המחודשת למי שעבר מהמערכת הישנה. תקף 7 ימים, לשימוש אחד.</dd>
+      <dt>"ברוך השב לטריפוליום"</dt>
+      <dd>אחרי סיום ההרשמה המחודשת. מצורף אליו המדריך הזה.</dd>
+      <dt>"איפוס סיסמה – טריפוליום"</dt>
+      <dd>הקישור לבחירת סיסמה חדשה. תקף 60 דקות.</dd>
+    </dl>
+  </section>
+
+  <section class="sub" id="ch-15-3">
+    <h3>15.3 מסמכים חשבונאיים</h3>
+    <p>החשבוניות והקבלות של כל הזמנה זמינות תמיד בדף ההזמנה, בחלק <span class="ui">"מסמכים חשבונאיים"</span>, עם <span class="ui">"צפייה"</span> ו<span class="ui">"הורדה"</span> (סעיף 12.3).</p>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-16">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 16 ===================== -->
+<section id="ch-16" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 16 · שכחתי סיסמה</h2>
+    <p class="lead">שוכחים סיסמה? מקבלים קישור במייל ובוחרים סיסמה חדשה, בתוך כמה דקות.</p>
+  </div>
+
+  <section class="sub" id="ch-16-1">
+    <h3>16.1 בקשת קישור לאיפוס</h3>
+    <ol class="steps">
+      <li>במסך הכניסה לחצו <span class="ui">"שכחתי סיסמה"</span>. נפתח המסך <span class="ui">"שחזור סיסמה"</span>.</li>
+      <li>בשדה <span class="ui">"כתובת דוא״ל"</span> הקלידו את כתובת האימייל של החשבון, ולחצו <span class="ui">"שלחו לי קישור לאיפוס"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/019-forgot-password.png" alt="מסך שחזור סיסמה עם שדה כתובת דוא״ל והכפתור שלחו לי קישור לאיפוס">
+          <figcaption><b>איור 16.1</b> · שחזור סיסמה</figcaption>
+        </figure>
+      </li>
+      <li>יופיע המסך <span class="ui">"בדקו את תיבת הדוא״ל"</span>. פתחו את המייל בנושא <span class="ui">"איפוס סיסמה – טריפוליום"</span> ולחצו על הקישור.</li>
+    </ol>
+    <aside class="note warn">
+      <span class="note-title">שימו לב</span>
+      <p>הקישור תקף <strong>60 דקות</strong>. לא קיבלתם מייל? בדקו את תיקיית הספאם, או נסו שוב בעוד כמה דקות.</p>
+    </aside>
+  </section>
+
+  <section class="sub" id="ch-16-2">
+    <h3>16.2 בחירת סיסמה חדשה</h3>
+    <ol class="steps">
+      <li>הקישור פותח את המסך <span class="ui">"בחירת סיסמה חדשה"</span>.</li>
+      <li>בשדה <span class="ui">"סיסמה חדשה"</span> הקלידו סיסמה. אי אפשר לחזור לאחת מ־5 הסיסמאות האחרונות. רשימת הדרישות שמתחת לשדה מסמנת כל דרישה שמתקיימת: <span class="ui">"8 תווים לפחות"</span>, <span class="ui">"אות אחת לפחות"</span> ו<span class="ui">"ספרה אחת לפחות"</span>.</li>
+      <li>הקלידו אותה שוב בשדה <span class="ui">"אימות סיסמה"</span>, ולחצו <span class="ui">"שמירת הסיסמה"</span>.</li>
+      <li>יופיע המסך <span class="ui">"הסיסמה עודכנה"</span>. לחצו <span class="ui">"כניסה למערכת"</span> והיכנסו עם הסיסמה החדשה.</li>
+    </ol>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-17">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 17 ===================== -->
+<section id="ch-17" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 17 · מה לא עבר מהמערכת הישנה</h2>
+    <p class="lead">חשוב לדעת מראש מה לא הועבר, כדי שלא תחפשו אותו. כל הזמנה חדשה נעשית מעכשיו במערכת החדשה.</p>
+  </div>
+
+  <section class="sub" id="ch-17-1">
+    <h3>17.1 מה לא עבר</h3>
+    <dl class="msgs">
+      <dt>הזמנות שלא שולמו או שחיכו</dt>
+      <dd>הזמנות שלא שולמו במערכת הישנה, והזמנות שחיכו בה, לא הועברו. אם עדיין צריך אותן, בצעו אותן מחדש במערכת החדשה.</dd>
+      <dt>הסיסמה</dt>
+      <dd>הסיסמה מהמערכת הישנה לא הועברה. בכניסה הראשונה תעברו הרשמה מחודשת קצרה ותבחרו סיסמה חדשה (סעיף 2.3).</dd>
+      <dt>הסל</dt>
+      <dd>מה שחיכה בסל במערכת הישנה לא הועבר. הסל במערכת החדשה מתחיל ריק.</dd>
+      <dt>הכניסה בקוד לקוח</dt>
+      <dd>נכנסים רק עם כתובת האימייל.</dd>
+    </dl>
+  </section>
+
+  <section class="sub" id="ch-17-2">
+    <h3>17.2 קישורים מהמערכת הישנה</h3>
+    <p>קישורים שנשלחו בהודעות מהאתר הקודם, למשל קישורי תשלום ישנים, כבר לא פעילים. מי שלוחץ עליהם יגיע לדף <span class="ui">"הקישור הזה הגיע מהאתר הקודם"</span>, שמסביר שעברנו לאתר חדש. מטופל שקיבל קישור כזה יקבל קישור חדש כשתבצעו עבורו הזמנה במערכת החדשה.</p>
+  </section>
+
+  <section class="sub" id="ch-17-3">
+    <h3>17.3 מה תמצאו במערכת החדשה</h3>
+    <ul>
+      <li>אם הועברה אליכם יתרת נקודות מהמערכת הישנה, היא מופיעה בארנק בשורה <span class="ui">"יתרת פתיחה"</span>, עם ההערה <span class="ui">"הועבר מהמערכת הקודמת"</span>.</li>
+      <li>הזמנות מהמערכת הישנה שמופיעות ב<span class="ui">"ההזמנות שלי"</span> מוצגות לצפייה בלבד, ואי אפשר לבטל אותן.</li>
+      <li>את פרטי הכניסה, הכתובת ופרטי ההתמחות תבדקו ותשלימו בהרשמה המחודשת.</li>
+    </ul>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-18">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 18 ===================== -->
+<section id="ch-18" class="chapter faq">
+  <div class="chapter-head">
+    <h2>פרק 18 · שאלות נפוצות ופתרון בעיות</h2>
+    <p class="lead">התשובות הקצרות לשאלות שעולות הכי הרבה. בכל תשובה יש הפניה לסעיף המלא.</p>
+  </div>
+
+  <section class="sub" id="ch-18-1">
+    <h3>18.1 כניסה וחשבון</h3>
+    <h4>הקלדתי את קוד הלקוח שלי ולא הצלחתי להיכנס.</h4>
+    <div class="a"><p>הכניסה היא באימייל בלבד. הקלידו את כתובת האימייל שרשומה אצלנו (סעיף 2.1).</p></div>
+    <h4>עברתי מהמערכת הישנה ולא קיבלתי את הקישור להרשמה המחודשת.</h4>
+    <div class="a"><p>בדקו את תיקיית הספאם, וודאו שהקלדתם את האימייל שרשום אצלנו. אפשר לבקש קישור שוב אחרי כמה דקות. אם עדיין לא הגיע, צרו קשר עם בית המרקחת (סעיף 2.3).</p></div>
+    <h4>הקישור להרשמה המחודשת לא עובד.</h4>
+    <div class="a"><p>הקישור תקף 7 ימים ועובד פעם אחת. בקשו קישור חדש מהמסך שנפתח, או התחילו שוב ממסך הכניסה (סעיף 2.4).</p></div>
+    <h4>נרשמתי, ובכניסה כתוב שהבקשה עדיין בבדיקה.</h4>
+    <div class="a"><p>צוות בית המרקחת בודק כל בקשה ידנית. ברגע שהחשבון יאושר תקבלו מייל (סעיף 3.5).</p></div>
+    <h4>אני רוצה לשנות את האימייל או את הטלפון שלי.</h4>
+    <div class="a"><p>השדות האלה נעולים בפרופיל. פנו למשרד בית המרקחת (פרק 19).</p></div>
+  </section>
+
+  <section class="sub" id="ch-18-2">
+    <h3>18.2 פורמולות והזמנות</h3>
+    <h4>הכפתור "המשך לאישור" אפור.</h4>
+    <div class="a"><p>מתחת לכפתור כתוב מה חסר. לחצו <span class="ui">"קחו אותי לשם"</span> כדי לעבור ישר לשדה (סעיף 6.9).</p></div>
+    <h4>יצאתי באמצע הכנת פורמולה. היא נמחקה?</h4>
+    <div class="a"><p>לא. המערכת שומרת אותה, ובכניסה הבאה להכנת פורמולה תוכלו להמשיך מאיפה שעצרתם (סעיף 6.12).</p></div>
+    <h4>אני לא רואה סוג הכנה מסוים, או שאין לי "הכנת פורמולה".</h4>
+    <div class="a"><p>ייתכן שבחשבון שלכם פתוחים רק חלק מסוגי ההכנה, או רק מוצרי מדף. לפרטים פנו לבית המרקחת.</p></div>
+    <h4>איך מזמינים שוב פורמולה שכבר הזמנתי?</h4>
+    <div class="a"><p>בדף ההזמנה הקודמת לחצו <span class="ui">"שכפל פורמולה"</span>, או טענו אותה מ<span class="ui">"הפורמולות שלי"</span> אם שמרתם אותה (סעיפים 12.3 ו־7.2).</p></div>
+    <h4>אפשר לשנות הזמנה אחרי שאישרתי אותה?</h4>
+    <div class="a"><p>לא. אם ההזמנה עוד לא הועברה להכנה, אפשר לבטל אותה ולהזמין מחדש (סעיף 12.4). אחרי שהיא בהכנה, צרו קשר עם בית המרקחת.</p></div>
+    <h4>צמח בפורמולה מסומן "אינטראקציה אפשרית עם תרופה". מה עושים?</h4>
+    <div class="a"><p>בדקו את ההתאמה לתרופות של המטופל. ההחלטה אם להמשיך, וההמשך עצמו, באחריותכם המקצועית (סעיף 6.6).</p></div>
+  </section>
+
+  <section class="sub" id="ch-18-3">
+    <h3>18.3 תשלום, משלוח ונקודות</h3>
+    <h4>הכפתור בסל אפור.</h4>
+    <div class="a"><p>קראו את הרשימה <span class="ui">"כדי להמשיך לתשלום:"</span> שמתחתיו. בדרך כלל חסרה אחת הבחירות: מי משלם, ההטבה, אופן המשלוח, או חתימה על ייפוי הכוח (סעיף 9.8).</p></div>
+    <h4>המטופל לא קיבל את קישור התשלום.</h4>
+    <div class="a"><p>בדף ההזמנה כתוב לאיזה טלפון נשלח הקישור. בדקו שזה מספר הוואטסאפ של המטופל. אם המספר שגוי, או שהקישור לא הגיע, צרו קשר עם בית המרקחת.</p></div>
+    <h4>המטופל לא שילם בזמן.</h4>
+    <div class="a"><p>אחרי שתוקף הקישור פג אי אפשר לשלם בו. בצעו הזמנה חדשה, והמטופל יקבל קישור חדש (סעיף 10.6).</p></div>
+    <h4>דף התשלום נסגר לי באמצע.</h4>
+    <div class="a"><p>ההזמנה נשארת <span class="ui">"ממתין לתשלום"</span>. היכנסו לדף ההזמנה ולחצו <span class="ui">"המשך לתשלום"</span>. אם כתוב שממתינים לאישור סופי של התשלום, אל תשלמו שוב (סעיף 9.9).</p></div>
+    <h4>שילמתי בכרטיס וביטלתי את ההזמנה. מתי יחזור הכסף?</h4>
+    <div class="a"><p>ההחזר לכרטיס נעשה ידנית על ידי בית המרקחת. לשאלות על החזר ספציפי צרו קשר עם בית המרקחת (סעיף 12.4).</p></div>
+    <h4>למה לא צברתי נקודות על הזמנה?</h4>
+    <div class="a"><p>צוברים נקודות רק כשהמטופל משלם ובחרתם <span class="ui">"צבירת נקודות זכות"</span>, והן נכנסות לארנק רק אחרי התשלום (סעיף 13.1).</p></div>
+    <h4>למה הנקודות לא כיסו את המשלוח?</h4>
+    <div class="a"><p>המשלוח לא משולם בנקודות. באיסוף עצמי אין דמי משלוח (סעיף 9.7).</p></div>
+    <h4>איפה החשבונית?</h4>
+    <div class="a"><p>בדף ההזמנה, בחלק <span class="ui">"מסמכים חשבונאיים"</span> (סעיף 15.3).</p></div>
+    <h4>כמה עולה משלוח, ומה ההנחות שלי?</h4>
+    <div class="a"><p>הערכים נקבעים על ידי בית המרקחת. ההנחות שלכם מופיעות בסל אחרי שבוחרים <span class="ui">"אני"</span>, ודמי המשלוח בשורה <span class="ui">"משלוח"</span> בסיכום ההזמנה (פרק 9).</p></div>
+  </section>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn primary" href="#ch-19">לפרק הבא ←</a>
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+<!-- ===================== Chapter 19 ===================== -->
+<section id="ch-19" class="chapter">
+  <div class="chapter-head">
+    <h2>פרק 19 · יצירת קשר</h2>
+    <p class="lead">יש שאלה, משהו לא עובד, או צריך עזרה בהזמנה? אנחנו כאן.</p>
+  </div>
+
+  <section class="sub" id="ch-19-1">
+    <h3>19.1 פרטי בית המרקחת</h3>
+    <div class="contact-card">
+      <div><div class="k">טלפון</div><div class="v"><span dir="ltr">077-200-2717</span></div></div>
+      <div><div class="k">אימייל</div><div class="v"><bdi>order@trifolium.co.il</bdi></div></div>
+      <div><div class="k">כתובת</div><div class="v">נוף 25, ערד</div></div>
+      <div><div class="k">שעות פתיחה</div><div class="v"><span dir="ltr">09:00</span> עד <span dir="ltr">14:00</span></div></div>
+    </div>
+    <p>אם בית המרקחת הצמיד לכם יועץ, אפשר לפנות אליו גם דרך הכפתור הצף <span class="ui">"היועץ המלווה שלך"</span> (סעיף 4.5).</p>
+  </section>
+
+  <section class="sub" id="ch-19-2">
+    <h3>19.2 טופס יצירת קשר</h3>
+    <p>בטלפון, פתחו את תפריט הצד ולחצו <span class="ui">"צור קשר"</span>. במחשב, היכנסו לכתובת <bdi>my.trifolium.co.il/contact</bdi>.</p>
+    <ol class="steps">
+      <li>מלאו <span class="ui">"שם מלא"</span> ו<span class="ui">"הודעה"</span>. אפשר להוסיף <span class="ui">"שם העסק"</span>.</li>
+      <li>מלאו לפחות דרך אחת לחזור אליכם: <span class="ui">"דואר אלקטרוני"</span> או <span class="ui">"טלפון"</span>.</li>
+      <li>לחצו <span class="ui">"שלחי"</span>. כשההודעה נשלחה יופיע <span class="ui">"ההודעה נשלחה — ניצור איתך קשר בהקדם"</span>.
+        <figure>
+          <img loading="lazy" src="img/shots/108-contact.png" alt="עמוד יצירת קשר עם טופס יצירת קשר ופרטי התקשרות">
+          <figcaption><b>איור 19.1</b> · עמוד יצירת קשר</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="doc-footer">
+    <p><strong>טריפוליום בע״מ</strong> · בית מרקחת לצמחי מרפא · נוף 25, ערד · טלפון <span dir="ltr">077-200-2717</span> · <bdi>order@trifolium.co.il</bdi></p>
+    <p>כתובת המערכת: <bdi>my.trifolium.co.il</bdi></p>
+    <p>מסמך זה מתאר את המערכת נכון למועד העלייה לאוויר. אחוזי הנחה, דמי משלוח, תקופות תשלום וערכים נוספים נקבעים על ידי בית המרקחת ועשויים להשתנות; הערך הקובע הוא זה שמוצג במערכת. צילומי המסך צולמו עם נתוני הדגמה, והשמות, המחירים והאחוזים שבהם להמחשה בלבד.</p>
+    <p>מדריך למטפל · גרסה 1.0 · ינואר 2027</p>
+  </footer>
+
+  <nav class="chapter-nav" aria-label="ניווט בין פרקים">
+    <a class="btn ghost" href="#toc">חזרה למפתח</a>
+  </nav>
+</section>
+
+</div><!-- /.content -->
+</main>
+</div><!-- /.layout -->
+
+<a class="fab" href="#toc">חזרה למפתח ↑</a>
+
+<script>
+(function () {
+  var body = document.body;
+  var btn = document.querySelector('.menu-btn');
+  var scrim = document.querySelector('.scrim');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side a[href^="#"]'));
+  function setMenu(open) {
+    body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
+  scrim.addEventListener('click', function () { setMenu(false); });
+  links.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); } });
+
+  if (!('IntersectionObserver' in window)) { return; }
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.slice.call(document.querySelectorAll('#toc, section.chapter'));
+  var visible = {};
+  function update() {
+    var current = null;
+    targets.forEach(function (el) { if (visible[el.id]) { current = current || el.id; } });
+    if (!current) { return; }
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (byId[current]) {
+      byId[current].classList.add('active');
+      var side = document.querySelector('.side');
+      var r = byId[current].getBoundingClientRect(), s = side.getBoundingClientRect();
+      if (r.top < s.top || r.bottom > s.bottom) { byId[current].scrollIntoView({ block: 'nearest' }); }
+    }
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+    update();
+  }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
