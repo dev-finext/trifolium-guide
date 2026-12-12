@@ -1,0 +1,50 @@
+<script>
+(function () {
+  var body = document.body;
+  var btn = document.querySelector('.menu-btn');
+  var scrim = document.querySelector('.scrim');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side a[href^="#"]'));
+  function setMenu(open) {
+    body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
+  scrim.addEventListener('click', function () { setMenu(false); });
+  links.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); } });
+
+  // A link straight to a chapter jumps before the font has loaded; the text then reflows and the
+  // chapter moves. Jump again once the page and its fonts are ready.
+  window.addEventListener('load', function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (target) { (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { target.scrollIntoView(); }); }
+  });
+
+  if (!('IntersectionObserver' in window)) { return; }
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.slice.call(document.querySelectorAll('#toc, section.chapter'));
+  var visible = {};
+  function update() {
+    var current = null;
+    targets.forEach(function (el) { if (visible[el.id]) { current = current || el.id; } });
+    if (!current) { return; }
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (byId[current]) {
+      byId[current].classList.add('active');
+      var side = document.querySelector('.side');
+      var r = byId[current].getBoundingClientRect(), s = side.getBoundingClientRect();
+      // Scroll the panel only: scrollIntoView would move the page too, away from a linked chapter.
+      if (r.top < s.top) { side.scrollTop -= s.top - r.top + 20; } else if (r.bottom > s.bottom) { side.scrollTop += r.bottom - s.bottom + 20; }
+    }
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+    update();
+  }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
